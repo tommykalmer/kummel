@@ -2279,9 +2279,9 @@ function dailyHtml() {
   return Tr`<div class="card"><h3>Kommande 7 dygn</h3><div class="muted fc-hint">Tryck på en dag för att se den timme för timme.</div><div class="fc-days">${d.time.map((t, i) => {
     const dt = new Date(t + "T12:00"), g = d.wind_gusts_10m_max[i], r = d.precipitation_sum[i], open = wxOpenDay === t;
     return `<button class="fc-day" data-d="${t}" aria-expanded="${open}"><b>${i === 0 ? Tr`I dag` : DAYS[dt.getDay()][0].toUpperCase() + DAYS[dt.getDay()].slice(1)}</b><span class="fc-ic" title="${WX_TXT(d.weather_code[i])}">${WX_ICON(d.weather_code[i])}</span>
-      <span>${Math.round(d.temperature_2m_min[i])}° / ${Math.round(d.temperature_2m_max[i])}°</span>
+      <span>${Math.round(d.temperature_2m_min[i])}°/${Math.round(d.temperature_2m_max[i])}°</span>
       <span style="${g > lim ? "color:var(--port);font-weight:700" : ""}">${Math.round(d.wind_speed_10m_max[i])} (${Math.round(g)}) ${compass(d.wind_direction_10m_dominant[i])}</span>
-      <span class="muted">${WX_TXT(d.weather_code[i])}${r >= .1 ? " " + r.toFixed(1).replace(".", DEC) + " mm" : ""}</span><svg class="fc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <span class="muted" title="${WX_TXT(d.weather_code[i])}">${r >= .1 ? r.toFixed(1).replace(".", DEC) + " mm" : WX_TXT(d.weather_code[i])}</span><svg class="fc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="fc-hrs"${open ? "" : " hidden"}>${dayHours(t, i)}</div>`;
   }).join("")}</div><div class="muted">Vind i m/s: högsta medelvind (byar) och riktning under dygnet. Rött = byar över gränsen för ${esc(boat().name)}.</div></div>`;
 }
