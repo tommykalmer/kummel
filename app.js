@@ -603,7 +603,7 @@ function startGps() {
   if (!("geolocation" in navigator)) { toast(Tr`Den här enheten saknar platstjänster.`); return; }
   if (watchId !== null) return;
   watchId = navigator.geolocation.watchPosition(onFix, err => {
-    if (err.code === 1) { stopGps(); toast(Tr`Platsåtkomst nekad. Tillåt plats för sidan: Inställningar → Integritet → Platstjänster → Safari-webbplatser (eller webbläsaren du använder).`, 6000); return; }
+    if (err.code === 1) { stopGps(); if (wxSeek) { wxSeek = false; if (sheetView === "wx") openWx(); } toast(Tr`Platsåtkomst nekad. Tillåt plats för sidan: Inställningar → Integritet → Platstjänster → Safari-webbplatser (eller webbläsaren du använder).`, 6000); return; }
     // ingen position än: be om en snabb, grövre position (wifi/mobilnät) och försök igen
     navigator.geolocation.getCurrentPosition(onFix, () => {}, { enableHighAccuracy: false, maximumAge: 60000, timeout: 10000 });
     if (Date.now() - gpsErrT > 30000) { gpsErrT = Date.now(); toast(Tr`Söker GPS-position … Det går snabbast utomhus.`, 3000); }
@@ -2231,10 +2231,11 @@ function openWx() {
   const sr = sunInfo.sunrise.find(d => d.toDateString() === today), ss = sunInfo.sunset.find(d => d.toDateString() === today);
   const i0 = hourIndex(wx), pTrend = i0 >= 3 ? wx.hourly.pressure_msl[i0] - wx.hourly.pressure_msl[i0 - 3] : 0;
   const moon = moonPhase(new Date()), age = Math.round((Date.now() - wx.at) / 60000), sst = sstInfo();
-  const where = S.wxSrc === "map" ? "map" : "me";
+  // utan känd position gäller vädret i praktiken korset, så det är det valda läget tills man trycker på Där jag är
+  const where = S.wxSrc === "map" || (!gps && !wxSeek) ? "map" : "me";
   openSheet(Tr`Väder`, Tr`
     <div class="wxb-modes wx-where" role="group" aria-label="Var vädret gäller"><button data-wsrc="me" aria-pressed="${where === "me"}">Där jag är</button><button data-wsrc="map" aria-pressed="${where === "map"}">Vid korset på kartan</button></div>
-    ${where === "map" ? Tr`<div class="muted">Flytta kartan så att korset står där du vill se vädret. Vindrutan uppe till höger visar samma plats.</div>` : !gps ? (wxSeek ? Tr`<div class="muted">Söker din position … Vädret gäller kartans mitt tills GPS:en hittar dig.</div>` : Tr`<div class="muted">Din position är inte känd. <b>Tryck på Där jag är</b> för att söka upp den. Tills dess gäller vädret kartans mitt.</div>`) : ""}
+    ${where === "map" ? (S.wxSrc !== "map" ? Tr`<div class="muted">Vädret gäller korset mitt på kartan. <b>Tryck på Där jag är</b> för att söka upp din position.</div>` : Tr`<div class="muted">Flytta kartan så att korset står där du vill se vädret. Vindrutan uppe till höger visar samma plats.</div>`) : !gps ? Tr`<div class="muted">Söker din position … Vädret gäller kartans mitt tills GPS:en hittar dig.</div>` : ""}
     <div class="wx-now">
       <svg viewBox="0 0 24 24" width="56" height="56" style="transform:rotate(${(c.wind_direction_10m + 180) % 360}deg)"><path d="M12 2 19 21 12 16.5 5 21Z" fill="var(--accent)"/></svg>
       <div><div class="big">${c.wind_speed_10m.toFixed(1)} <small style="font-size:16px">m/s</small></div>
@@ -2270,6 +2271,7 @@ function openWx() {
       if (gps && !gpsStale()) { if (!follow) map.easeTo({ center: lnglat(gps), zoom: Math.max(map.getZoom(), 11) }); }
       else { wxSeek = true; if (sheetView === "wx") openWx(); toast(Tr`Söker din position …`, 2500); }
     }
+    else if (wxSeek) { wxSeek = false; if (sheetView === "wx") openWx(); }
     if ((S.wxSrc === "map" ? "map" : "me") === b.dataset.wsrc) return;
     S.wxSrc = b.dataset.wsrc; save(); track("weather_where", { w: S.wxSrc });
     if (S.wxSrc === "map") setSheetState($("#sheet"), 1, true);
