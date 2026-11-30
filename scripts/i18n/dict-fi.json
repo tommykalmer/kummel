@@ -249,7 +249,7 @@
  "Snöbyar": "Lumikuuroja",
  "Åska": "Ukkosta",
  "I dag": "Tänään",
- "<div class=\"card\"><h3>Kommande 7 dygn</h3><div class=\"fc-days\">{0}</div><div class=\"muted\">Vind i m/s: högsta medelvind (byar) och riktning under dygnet. Rött = byar över gränsen för {1}.</div></div>": "<div class=\"card\"><h3>Seuraavat 7 vuorokautta</h3><div class=\"fc-days\">{0}</div><div class=\"muted\">Tuuli m/s: vuorokauden suurin keskituuli (puuskat) ja suunta. Punainen = puuskat yli veneen {1} rajan.</div></div>",
+ "<div class=\"card\"><h3>Kommande 7 dygn</h3><div class=\"muted fc-hint\">Tryck på en dag för att se den timme för timme.</div><div class=\"fc-days\">{0}</div><div class=\"muted\">Vind i m/s: högsta medelvind (byar) och riktning under dygnet. Rött = byar över gränsen för {1}.</div></div>": "<div class=\"card\"><h3>Seuraavat 7 vuorokautta</h3><div class=\"muted fc-hint\">Napauta päivää nähdäksesi sen tunneittain.</div><div class=\"fc-days\">{0}</div><div class=\"muted\">Tuuli m/s: vuorokauden suurin keskituuli (puuskat) ja suunta. Punainen = puuskat yli veneen {1} rajan.</div></div>",
  "Väder": "Sää",
  "<div class=\"muted\">Flytta kartan så att korset står där du vill se vädret. Vindrutan uppe till höger visar samma plats.</div>": "<div class=\"muted\">Siirrä karttaa niin, että risti on siinä, minkä sään haluat nähdä. Oikean yläkulman tuuliruutu näyttää saman paikan.</div>",
  "<div class=\"muted\">Din position är inte känd än, så vädret gäller kartans mitt tills GPS:en hittar dig.</div>": "<div class=\"muted\">Sijaintiasi ei vielä tiedetä, joten sää koskee kartan keskikohtaa, kunnes GPS löytää sinut.</div>",
@@ -665,5 +665,9 @@
  "Avsluta ruttplaneringen först": "Lopeta ensin reitin suunnittelu",
  "<div><b class=\"m-t\"></b><span class=\"m-s\"></span></div>\n    <div class=\"pickbar-b\"><button class=\"btn sec\" data-a=\"undo\">Ångra</button><button class=\"btn\" data-a=\"done\">Klar</button></div>": "<div><b class=\"m-t\"></b><span class=\"m-s\"></span></div>\n    <div class=\"pickbar-b\"><button class=\"btn sec\" data-a=\"undo\">Kumoa</button><button class=\"btn\" data-a=\"done\">Valmis</button></div>",
  "<b>Linjal.</b> Tryck ut punkter på kartan och se avstånd och bäring.": "<b>Viivain.</b> Napauta pisteitä kartalle ja näe etäisyys ja suunta.",
- "Linjal: mät avstånd": "Viivain: mittaa etäisyys"
+ "Linjal: mät avstånd": "Viivain: mittaa etäisyys",
+ "Kl.": "Klo",
+ "Vind (byar)": "Tuuli (puuskat)",
+ "Våg": "Aalto",
+ "Solen går upp {0} och ner {1}": "Aurinko nousee {0} ja laskee {1}"
 }

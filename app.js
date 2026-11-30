@@ -2246,15 +2246,43 @@ function hourChart(xs, v, o) {
 }
 const WX_TXT = c => c === 0 ? Tr`Klart` : c === 1 ? Tr`Mest klart` : c === 2 ? Tr`Halvklart` : c === 3 ? Tr`Mulet` : c <= 48 ? Tr`Dimma` : c <= 57 ? Tr`Duggregn` : c <= 67 ? Tr`Regn` : c <= 77 ? Tr`Snö` : c <= 82 ? Tr`Regnskurar` : c <= 86 ? Tr`Snöbyar` : Tr`Åska`;
 const WX_ICON = c => c === 0 ? "☀️" : c <= 2 ? "⛅" : c === 3 ? "☁️" : c <= 48 ? "🌫️" : c <= 57 ? "🌦️" : c <= 67 ? "🌧️" : c <= 77 ? "🌨️" : c <= 82 ? "🌧️" : c <= 86 ? "🌨️" : "⛈️";
+/* en dag timme för timme (var tredje timme, för i dag bara kommande timmar) */
+let wxOpenDay = null;
+function dayHours(t, di) {
+  const h = wx.hourly, d = wx.daily, mh = wx.marine?.hourly, lim = boat().maxWind || 10, now = Date.now() - 3600e3;
+  const mi = {}; if (mh) mh.time.forEach((x, k) => mi[x] = k);
+  const tm = x => x ? new Date(x).toTimeString().slice(0, 5) : "–";
+  let rows = "";
+  h.time.forEach((x, i) => {
+    if (!x.startsWith(t) || +x.slice(11, 13) % 3 || new Date(x).getTime() < now) return;
+    let g = 0, r = 0; for (let k = i; k < i + 3 && k < h.time.length; k++) { g = Math.max(g, h.wind_gusts_10m[k]); r += h.precipitation[k] || 0; }
+    const wv = mh && mi[x] != null ? mh.wave_height[mi[x]] : null, hot = g > lim ? ' style="color:var(--port);font-weight:700"' : "";
+    rows += `<div class="fc-hr"><b>${x.slice(11, 13)}</b><span class="fc-ic" title="${WX_TXT(h.weather_code[i])}">${WX_ICON(h.weather_code[i])}</span><span>${Math.round(h.temperature_2m[i])}°</span>
+      <span${hot}><svg class="fc-arr" viewBox="0 0 24 24" style="transform:rotate(${(h.wind_direction_10m[i] + 180) % 360}deg)"><path d="M12 3 18 20 12 16 6 20Z" fill="currentColor"/></svg>${Math.round(h.wind_speed_10m[i])} (${Math.round(g)})</span>
+      <span class="muted">${r >= .1 ? r.toFixed(1).replace(".", DEC) + " mm" : ""}</span><span class="muted">${wv != null ? wv.toFixed(1).replace(".", DEC) + " m" : ""}</span></div>`;
+  });
+  if (!rows) return "";
+  const hasWave = mh && h.time.some(x => x.startsWith(t) && mi[x] != null);
+  return `<div class="fc-hr fc-hh muted"><span>${Tr`Kl.`}</span><span></span><span></span><span>${Tr`Vind (byar)`}</span><span>${Tr`Regn`}</span><span>${hasWave ? Tr`Våg` : ""}</span></div>${rows}
+    <div class="muted fc-sun">${Tr`Solen går upp ${tm(d.sunrise?.[di])} och ner ${tm(d.sunset?.[di])}`}</div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".fc-day[data-d]"); if (!b) return;
+  const box = b.nextElementSibling, open = b.getAttribute("aria-expanded") !== "true";
+  document.querySelectorAll('.fc-day[aria-expanded="true"]').forEach(x => { x.setAttribute("aria-expanded", "false"); x.nextElementSibling.hidden = true; });
+  b.setAttribute("aria-expanded", open); box.hidden = !open; wxOpenDay = open ? b.dataset.d : null;
+  if (open) { box.scrollIntoView({ block: "nearest", behavior: "smooth" }); track("wx_day"); }
+});
 function dailyHtml() {
   const d = wx.daily; if (!d?.weather_code) return "";
   const lim = boat().maxWind || 10;
-  return Tr`<div class="card"><h3>Kommande 7 dygn</h3><div class="fc-days">${d.time.map((t, i) => {
-    const dt = new Date(t + "T12:00"), g = d.wind_gusts_10m_max[i], r = d.precipitation_sum[i];
-    return `<div class="fc-day"><b>${i === 0 ? Tr`I dag` : DAYS[dt.getDay()][0].toUpperCase() + DAYS[dt.getDay()].slice(1)}</b><span class="fc-ic" title="${WX_TXT(d.weather_code[i])}">${WX_ICON(d.weather_code[i])}</span>
+  return Tr`<div class="card"><h3>Kommande 7 dygn</h3><div class="muted fc-hint">Tryck på en dag för att se den timme för timme.</div><div class="fc-days">${d.time.map((t, i) => {
+    const dt = new Date(t + "T12:00"), g = d.wind_gusts_10m_max[i], r = d.precipitation_sum[i], open = wxOpenDay === t;
+    return `<button class="fc-day" data-d="${t}" aria-expanded="${open}"><b>${i === 0 ? Tr`I dag` : DAYS[dt.getDay()][0].toUpperCase() + DAYS[dt.getDay()].slice(1)}</b><span class="fc-ic" title="${WX_TXT(d.weather_code[i])}">${WX_ICON(d.weather_code[i])}</span>
       <span>${Math.round(d.temperature_2m_min[i])}° / ${Math.round(d.temperature_2m_max[i])}°</span>
       <span style="${g > lim ? "color:var(--port);font-weight:700" : ""}">${Math.round(d.wind_speed_10m_max[i])} (${Math.round(g)}) ${compass(d.wind_direction_10m_dominant[i])}</span>
-      <span class="muted">${WX_TXT(d.weather_code[i])}${r >= .1 ? " " + r.toFixed(1).replace(".", DEC) + " mm" : ""}</span></div>`;
+      <span class="muted">${WX_TXT(d.weather_code[i])}${r >= .1 ? " " + r.toFixed(1).replace(".", DEC) + " mm" : ""}</span><svg class="fc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="fc-hrs"${open ? "" : " hidden"}>${dayHours(t, i)}</div>`;
   }).join("")}</div><div class="muted">Vind i m/s: högsta medelvind (byar) och riktning under dygnet. Rött = byar över gränsen för ${esc(boat().name)}.</div></div>`;
 }
 function windChart() {

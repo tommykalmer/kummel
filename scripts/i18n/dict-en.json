@@ -249,7 +249,7 @@
  "Snöbyar": "Snow showers",
  "Åska": "Thunder",
  "I dag": "Today",
- "<div class=\"card\"><h3>Kommande 7 dygn</h3><div class=\"fc-days\">{0}</div><div class=\"muted\">Vind i m/s: högsta medelvind (byar) och riktning under dygnet. Rött = byar över gränsen för {1}.</div></div>": "<div class=\"card\"><h3>Next 7 days</h3><div class=\"fc-days\">{0}</div><div class=\"muted\">Wind in m/s: highest mean wind (gusts) and direction during the day. Red = gusts above the limit for {1}.</div></div>",
+ "<div class=\"card\"><h3>Kommande 7 dygn</h3><div class=\"muted fc-hint\">Tryck på en dag för att se den timme för timme.</div><div class=\"fc-days\">{0}</div><div class=\"muted\">Vind i m/s: högsta medelvind (byar) och riktning under dygnet. Rött = byar över gränsen för {1}.</div></div>": "<div class=\"card\"><h3>Next 7 days</h3><div class=\"muted fc-hint\">Tap a day to see it hour by hour.</div><div class=\"fc-days\">{0}</div><div class=\"muted\">Wind in m/s: highest mean wind (gusts) and direction during the day. Red = gusts above the limit for {1}.</div></div>",
  "Väder": "Weather",
  "<div class=\"muted\">Flytta kartan så att korset står där du vill se vädret. Vindrutan uppe till höger visar samma plats.</div>": "<div class=\"muted\">Move the map so that the cross is where you want to see the weather. The wind box at the top right shows the same place.</div>",
  "<div class=\"muted\">Din position är inte känd än, så vädret gäller kartans mitt tills GPS:en hittar dig.</div>": "<div class=\"muted\">Your position is not known yet, so the weather applies to the middle of the map until the GPS finds you.</div>",
@@ -665,5 +665,9 @@
  "Avsluta ruttplaneringen först": "Finish route planning first",
  "<div><b class=\"m-t\"></b><span class=\"m-s\"></span></div>\n    <div class=\"pickbar-b\"><button class=\"btn sec\" data-a=\"undo\">Ångra</button><button class=\"btn\" data-a=\"done\">Klar</button></div>": "<div><b class=\"m-t\"></b><span class=\"m-s\"></span></div>\n    <div class=\"pickbar-b\"><button class=\"btn sec\" data-a=\"undo\">Undo</button><button class=\"btn\" data-a=\"done\">Done</button></div>",
  "<b>Linjal.</b> Tryck ut punkter på kartan och se avstånd och bäring.": "<b>Ruler.</b> Tap points on the map to see distance and bearing.",
- "Linjal: mät avstånd": "Ruler: measure distance"
+ "Linjal: mät avstånd": "Ruler: measure distance",
+ "Kl.": "Time",
+ "Vind (byar)": "Wind (gusts)",
+ "Våg": "Wave",
+ "Solen går upp {0} och ner {1}": "Sunrise {0}, sunset {1}"
 }
