@@ -254,7 +254,7 @@ map.dragRotate.disable();
 let mapReady = false;
 
 /* overlay sources (route, track, boat …) */
-const SRC = ["route", "track", "live", "shown", "heading", "acc", "catches", "fishzone", "mob", "wxgrid", "wxobs", "wxsst", "navto", "ais", "aisvec", "anchor"];
+const SRC = ["route", "track", "live", "shown", "heading", "acc", "catches", "fishzone", "mob", "wxgrid", "wxobs", "wxsst", "navto", "ais", "aisvec", "anchor", "measure"];
 let placeInk = null;   // sjökortets färger för ortnamn, sparas så att de kan återställas efter flygbilden
 function addOverlays() {
   // önamn och ortnamn överst bland sjökortets lager: annars tränger sjömärken och skyltar undan dem
@@ -287,6 +287,11 @@ function addOverlays() {
   add({ id: "anchor-fill", type: "fill", source: "anchor", filter: ["==", ["geometry-type"], "Polygon"], paint: { "fill-color": ["case", ["==", ["get", "out"], 1], "#d64545", "#2f8f5b"], "fill-opacity": .12 } });
   add({ id: "anchor-line", type: "line", source: "anchor", filter: ["==", ["geometry-type"], "Polygon"], paint: { "line-color": ["case", ["==", ["get", "out"], 1], "#d64545", "#2f8f5b"], "line-width": 2.5, "line-dasharray": [2, 1.5] } });
   add({ id: "anchor-pt", type: "circle", source: "anchor", filter: ["==", ["geometry-type"], "Point"], paint: { "circle-radius": 7, "circle-color": "#ffffff", "circle-stroke-color": "#0f2a3d", "circle-stroke-width": 3 } });
+  // linjalen: mörk streckad linje med vit kant syns både på sjökort och flygbild
+  add({ id: "meas-case", type: "line", source: "measure", filter: ["==", ["geometry-type"], "LineString"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#ffffff", "line-width": 6, "line-opacity": .9 } });
+  add({ id: "meas-line", type: "line", source: "measure", filter: ["==", ["geometry-type"], "LineString"], paint: { "line-color": "#0f2a3d", "line-width": 2.5, "line-dasharray": [2.5, 1.5] } });
+  add({ id: "meas-pt", type: "circle", source: "measure", filter: ["==", ["get", "k"], "pt"], paint: { "circle-radius": 6, "circle-color": "#ffffff", "circle-stroke-color": "#0f2a3d", "circle-stroke-width": 2.5 } });
+  add({ id: "meas-lbl", type: "symbol", source: "measure", filter: ["==", ["get", "k"], "lbl"], layout: { "text-field": ["get", "lbl"], "text-font": ["Noto Sans Medium"], "text-size": 12.5, "text-allow-overlap": true, "text-ignore-placement": true }, paint: { "text-color": "#0f2a3d", "text-halo-color": "#ffffff", "text-halo-width": 2.2 } });
   add({ id: "mob", type: "circle", source: "mob", paint: { "circle-radius": 12, "circle-color": "#d64545", "circle-stroke-color": "#fff", "circle-stroke-width": 3 } });
 }
 map.on("style.load", () => { // inte "load": den väntar på alla källor, och en nere OSM-källa får inte stoppa appen
@@ -296,6 +301,7 @@ map.on("style.load", () => { // inte "load": den väntar på alla källor, och e
   if (mob) setData("mob", { type: "FeatureCollection", features: [{ type: "Feature", properties: {}, geometry: { type: "Point", coordinates: lnglat(mob) } }] });
   if (gps) setData("acc", circlePoly(gps, gps.acc || 1));
   anchorDraw();
+  if (meas) measDraw();
   if (wxOn) renderWxLayer();
   renderAis();
   if (nav) { setData("route", { type: "FeatureCollection", features: nav.pts.slice(1).map((p, k) => ({ type: "Feature", properties: { label: "" }, geometry: { type: "LineString", coordinates: [lnglat(nav.pts[k]), lnglat(p)] } })) }); updateNav(gps || ll(map.getCenter())); }
@@ -801,11 +807,11 @@ function depthAt(pos) {
   return lo == null ? null : hi != null && hi > lo ? `${lo}–${hi} m` : `${lo} m`;
 }
 $("#b-place").onclick = () => newPlace(ll(map.getCenter()));
-map.on("contextmenu", e => { if (!planning) newPlace(ll(e.lngLat)); });
+map.on("contextmenu", e => { if (!planning && !meas) newPlace(ll(e.lngLat)); });
 /* long press on touch screens */
 let pressT = null;
 map.on("touchstart", e => {
-  if (planning || (e.originalEvent.touches && e.originalEvent.touches.length > 1)) { clearTimeout(pressT); return; }
+  if (planning || meas || (e.originalEvent.touches && e.originalEvent.touches.length > 1)) { clearTimeout(pressT); return; }
   const at = e.lngLat; pressT = setTimeout(() => { try { navigator.vibrate && navigator.vibrate(30); } catch (er) {} newPlace(ll(at)); }, 650);
 });
 ["touchend", "touchcancel", "movestart", "zoomstart"].forEach(ev => map.on(ev, () => clearTimeout(pressT)));
@@ -1261,6 +1267,53 @@ function askStart(to, go) {
 }
 function endPickStart() { if (!pickStart) return; pickStart.bar.remove(); pickStart.mk.remove(); pickStart = null; }
 document.addEventListener("keydown", e => { if (e.key === "Escape" && pickStart) endPickStart(); });
+
+/* ---------- linjal: mät avstånd och bäring mellan punkter på kartan ---------- */
+let meas = null;   // { pts, bar } medan man mäter
+const fmtDist = nm => nm < .3 ? `${Math.round(nm * NM)} m` : `${nm.toFixed(2).replace(".", DEC)} nm`;
+const brg3 = b => String(Math.round(b) % 360).padStart(3, "0") + "°";
+function measDraw() {
+  if (!meas) { setData("measure", EMPTY); return; }
+  const p = meas.pts, f = [];
+  let tot = 0;
+  if (p.length > 1) f.push({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: p.map(lnglat) } });
+  for (let i = 1; i < p.length; i++) {
+    const a = p[i - 1], b = p[i], d = distNm(a, b); tot += d;
+    f.push({ type: "Feature", properties: { k: "lbl", lbl: `${fmtDist(d)}\n${brg3(bearing(a, b))}` }, geometry: { type: "Point", coordinates: [(a.lng + b.lng) / 2, (a.lat + b.lat) / 2] } });
+  }
+  p.forEach(q => f.push({ type: "Feature", properties: { k: "pt" }, geometry: { type: "Point", coordinates: lnglat(q) } }));
+  setData("measure", { type: "FeatureCollection", features: f });
+  meas.bar.querySelector(".m-t").innerHTML = p.length < 2 ? (p.length ? Tr`Tryck där mätningen ska sluta` : Tr`Tryck på kartan där du vill börja mäta`)
+    : fmtDist(tot) + (tot >= .3 ? ` <small>(${(tot * NM / 1000).toFixed(2).replace(".", DEC)} km)</small>` : "");
+  meas.bar.querySelector(".m-s").textContent = p.length < 2 ? Tr`Linjal: avstånd och bäring` : p.length === 2 ? Tr`Bäring ${brg3(bearing(p[0], p[1]))} · tryck för fler punkter` : Tr`${p.length - 1} sträckor · tryck för fler punkter`;
+  meas.bar.querySelector('[data-a="undo"]').disabled = !p.length;
+}
+function startMeasure() {
+  if (meas) { endMeasure(); return; }
+  if (planning) { toast(Tr`Avsluta ruttplaneringen först`, 2000); return; }
+  endPickStart(); closeWpMenu(); leaveFollow();
+  const bar = document.createElement("div"); bar.className = "pickbar meas";
+  bar.innerHTML = Tr`<div><b class="m-t"></b><span class="m-s"></span></div>
+    <div class="pickbar-b"><button class="btn sec" data-a="undo">Ångra</button><button class="btn" data-a="done">Klar</button></div>`;
+  bar.onclick = e => { const a = e.target.closest("[data-a]")?.dataset.a; if (a === "undo") { meas.pts.pop(); measDraw(); } else if (a === "done") endMeasure(); };
+  document.body.appendChild(bar);
+  meas = { pts: [], bar }; map.doubleClickZoom.disable();
+  $("#b-ruler").setAttribute("aria-pressed", "true"); measDraw(); track("measure");
+}
+function endMeasure() {
+  if (!meas) return;
+  meas.bar.remove(); meas = null; map.doubleClickZoom.enable();
+  $("#b-ruler").setAttribute("aria-pressed", "false"); measDraw();
+}
+// tryck på kartan medan linjalen är på: lägg en punkt, och låt inget annat (sjömärken, platser, fartyg) öppnas
+document.addEventListener("click", e => {
+  if (!meas || !e.target.closest("#map") || e.target.closest(".maplibregl-ctrl")) return;
+  e.stopPropagation(); e.preventDefault();
+  const r = map.getContainer().getBoundingClientRect();
+  meas.pts.push(ll(map.unproject([e.clientX - r.left, e.clientY - r.top]))); measDraw();
+}, true);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && meas) endMeasure(); });
+$("#b-ruler").onclick = startMeasure;
 function startPlanning(initial) {
   planning = true; wps = (initial || []).map(ll);
   document.body.classList.add("plan"); $("#b-route").setAttribute("aria-pressed", "true");
@@ -3517,6 +3570,7 @@ function openTour() {
     <div class="wl">
       ${row("#b-locate", Tr`<b>Min position.</b> Ett tryck: kartan följer båten. Två tryck: kurs upp.`)}
       ${row("#b-route", Tr`<b>Planera rutt.</b> Välj start och mål, så föreslås en väg längs farlederna med ankomsttid.`)}
+      ${row("#b-ruler", Tr`<b>Linjal.</b> Tryck ut punkter på kartan och se avstånd och bäring.`)}
       ${row("#b-wx", Tr`<b>Sjöväder.</b> Vind, vågor och vattentemperatur över kartan, nu och framåt.`)}
       ${row("#b-layers", Tr`<b>Kartlager.</b> Sjökort, flygbild, AIS-fartyg med mera.`)}
       ${row("#b-menu", Tr`<b>Meny.</b> Båtar, sparade platser och rutter, loggbok, fångstlogg och offlinekarta.`)}
