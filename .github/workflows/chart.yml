@@ -50,7 +50,7 @@ jobs:
       - name: Bygg vektortiles
         run: bash scripts/build_tiles.sh
 
-      - name: Ladda upp till Cloudflare R2 (kartor.kummel.app)
+      - name: Ladda upp till Cloudflare R2 (kartor.sjokort.ax)
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -66,7 +66,7 @@ jobs:
           up data/marks.geojson marks.geojson application/json
           up data/fairways.json fairways.json application/json
           sleep 5
-          curl -sI -H "Origin: https://www.kummel.app" -H "Range: bytes=0-15" https://kartor.kummel.app/chart.pmtiles | tee -a $GITHUB_STEP_SUMMARY
+          curl -sI -H "Origin: https://sjokort.ax" -H "Range: bytes=0-15" https://kartor.sjokort.ax/chart.pmtiles | tee -a $GITHUB_STEP_SUMMARY
 
       - name: Spara i repot
         if: success()

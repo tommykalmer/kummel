@@ -28,6 +28,6 @@ if (R) {
   fs.mkdirSync(R + "/lang", { recursive: true });
   for (const l of ["fi", "en"]) {
     const used = {}; for (const k of keys) if (dict[l][k] != null) used[k] = dict[l][k];
-    fs.writeFileSync(`${R}/lang/${l}.js`, `/* Kummel – ${l === "fi" ? "suomi" : "English"}. Nyckel = svensk text, {0} = värde. Genereras från scripts/i18n. */\nwindow.KUMMEL_I18N = ${JSON.stringify(used)};\n`);
+    fs.writeFileSync(`${R}/lang/${l}.js`, `/* Sjökort.ax – ${l === "fi" ? "suomi" : "English"}. Nyckel = svensk text, {0} = värde. Genereras från scripts/i18n. */\nwindow.KUMMEL_I18N = ${JSON.stringify(used)};\n`);
   }
 }

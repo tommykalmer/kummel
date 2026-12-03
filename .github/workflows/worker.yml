@@ -1,4 +1,4 @@
-name: Cloudflare Worker (mml.kummel.app)
+name: Cloudflare Worker (mml.sjokort.ax)
 on:
   push:
     branches: [main]
@@ -24,4 +24,4 @@ jobs:
       - name: Prova en ruta
         run: |
           sleep 20
-          curl -s -o /dev/null -w "ortokuva z14: %{http_code} %{size_download} B\n" -H "Origin: https://www.kummel.app" -H "Referer: https://www.kummel.app/" https://mml.kummel.app/ortokuva/14/4644/9106.jpg | tee -a $GITHUB_STEP_SUMMARY
+          curl -s -o /dev/null -w "ortokuva z14: %{http_code} %{size_download} B\n" -H "Origin: https://sjokort.ax" -H "Referer: https://sjokort.ax/" https://mml.sjokort.ax/ortokuva/14/4644/9106.jpg | tee -a $GITHUB_STEP_SUMMARY

@@ -1,6 +1,6 @@
 "use strict";
 /* =========================================================
-   Kummel – sjökortsstil för MapLibre
+   Sjökort.ax – sjökortsstil för MapLibre
    Lager från data/chart-aland.pmtiles (Traficom + Väylävirasto, CC BY 4.0)
    och OpenFreeMap (OpenStreetMap) för land, ortnamn och vägar.
    ========================================================= */

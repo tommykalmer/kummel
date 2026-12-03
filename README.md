@@ -1,4 +1,4 @@
-# Kummel
+# Sjökort.ax
 
 Sjökort, väder och båtliv i skärgården – som webbapp för mobil, iPad och dator.
 
@@ -22,4 +22,4 @@ Helt statisk. Lägg filerna i ett GitHub-repo och slå på GitHub Pages (Setting
 - Sjömärken: OpenSeaMap · Bakgrund: OpenStreetMap, CARTO, Esri
 - Väder: Open-Meteo (fri för icke-kommersiellt bruk; byt till FMI:s öppna data vid kommersiell lansering)
 
-Kummel är inte ett certifierat navigationshjälpmedel.
+Sjökort.ax är inte ett certifierat navigationshjälpmedel.

@@ -1,5 +1,5 @@
-/* Kummel service worker – app shell offline + cache of chart tiles you have viewed */
-const SHELL = "kummel-shell-v143";
+/* Sjökort.ax service worker – app shell offline + cache of chart tiles you have viewed */
+const SHELL = "kummel-shell-v144";
 const TILES = "kummel-tiles-v1";
 const OFFLINE = "kummel-offline-v1";   // nedladdad offlinekarta, rensas aldrig automatiskt
 const MAX_TILES = 6000;
@@ -7,7 +7,7 @@ const SHELL_FILES = ["./", "./index.html", "./app.js", "./chartstyle.js", "./con
   "https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js",
   "https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css",
   "https://unpkg.com/pmtiles@3.2.1/dist/pmtiles.js"];
-const TILE_HOSTS = ["mml.kummel.app", "avoin-karttakuva.maanmittauslaitos.fi", "tiles.openfreemap.org", "julkinen.traficom.fi", "tile.openstreetmap.org", "basemaps.cartocdn.com", "server.arcgisonline.com"];
+const TILE_HOSTS = ["mml.sjokort.ax", "avoin-karttakuva.maanmittauslaitos.fi", "tiles.openfreemap.org", "julkinen.traficom.fi", "tile.openstreetmap.org", "basemaps.cartocdn.com", "server.arcgisonline.com"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
@@ -54,7 +54,7 @@ self.addEventListener("fetch", e => {
   }
   if (e.request.headers.has("range")) return;
   // övriga kartfiler i Cloudflare R2 (sjömärken, farleder): nätet först, offlinekopian om man saknar täckning
-  if (url.hostname === "kartor.kummel.app") {
+  if (url.hostname === "kartor.sjokort.ax") {
     e.respondWith(fetch(e.request).then(res => { if (res.ok) { const cl = res.clone(); caches.open(SHELL).then(c => c.put(e.request, cl)); } return res; }).catch(() => caches.match(e.request, { ignoreVary: true })));
     return;
   }

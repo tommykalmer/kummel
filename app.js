@@ -1,6 +1,6 @@
 "use strict";
 /* =========================================================
-   Kummel v0.2 – vektorsjökort i webbläsaren
+   Sjökort.ax v0.2 – vektorsjökort i webbläsaren
    Kartmotor: MapLibre GL + PMTiles. Sjökortsstil: chartstyle.js
    Data: Traficom (CC BY 4.0, ej för navigering), OpenStreetMap, Open-Meteo.
    ========================================================= */
@@ -27,7 +27,7 @@ if (LANG !== "sv") {
     n.nodeValue = n.nodeValue.replace(k, I18N[k]);
   }
   document.querySelectorAll("[title],[aria-label],[placeholder]").forEach(el => ["title", "aria-label", "placeholder"].forEach(at => { const v = el.getAttribute(at); if (v && I18N[v]) el.setAttribute(at, I18N[v]); }));
-  if (I18N["Kummel – sjökort för Åland, Åboland och Nyland"]) document.title = I18N["Kummel – sjökort för Åland, Åboland och Nyland"];
+  if (I18N["Sjökort.ax – sjökort för Åland, Åboland och Nyland"]) document.title = I18N["Sjökort.ax – sjökort för Åland, Åboland och Nyland"];
 }
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -45,10 +45,10 @@ const DEFAULT_STATE = {
   boatId: "b1",
   places: [], routes: [], tracks: [], catches: [], v2: 1, v3: 1
 };
-/* Ålands flagga, liten, för Om Kummel och välkomstrutan */
+/* Ålands flagga, liten, för Om Sjökort.ax och välkomstrutan */
 const ALAND_FLAG = Tr`<svg class="flag" viewBox="0 0 26 17" aria-label="Ålands flagga"><rect width="26" height="17" fill="#0053a5"/><rect x="7" width="5" height="17" fill="#ffce00"/><rect y="6" width="26" height="5" fill="#ffce00"/><rect x="8.5" width="2" height="17" fill="#d21034"/><rect y="7.5" width="26" height="2" fill="#d21034"/></svg>`;
-const MAKER = "AsterIQ Ab", MAKER_TOWN = Tr`Mariehamn`, MAKER_ID = "3553529-1", CONTACT = "kontakt@kummel.app";   // FO-nummer
-const SITE = "www.kummel.app", SITE_URL = "https://www.kummel.app/";   // appens adress, visas på delade bilder m.m.
+const MAKER = "AsterIQ Ab", MAKER_TOWN = Tr`Mariehamn`, MAKER_ID = "3553529-1", CONTACT = "kontakt@sjokort.ax";   // FO-nummer
+const SITE = "sjokort.ax", SITE_URL = "https://sjokort.ax/";   // appens adress, visas på delade bilder m.m.
 let draftCatch = null;
 let wl = null;   // vattenstånd {cm, at, station, km, obs:[{t,v}], fc:[{t,v}]}   // fångst som inte är sparad än (Fisk! utan att trycka Spara)
 let S = load();
@@ -74,7 +74,7 @@ function save() {
     persistAsked = true; try { navigator.storage?.persist?.(); } catch (e) {}
     // i Safari (inte på hemskärmen) kan sparade saker rensas efter 7 dagar utan besök: tipsa en gång
     const home = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-    if (!home && !S.a2hsTip && matchMedia("(pointer:coarse)").matches) { S.a2hsTip = 1; setTimeout(() => toast(Tr`Tips: lägg Kummel på hemskärmen (Dela → Lägg till på hemskärmen). Då sparas dina platser, rutter och fångster säkrare.`, 7000), 1500); }
+    if (!home && !S.a2hsTip && matchMedia("(pointer:coarse)").matches) { S.a2hsTip = 1; setTimeout(() => toast(Tr`Tips: lägg Sjökort.ax på hemskärmen (Dela → Lägg till på hemskärmen). Då sparas dina platser, rutter och fångster säkrare.`, 7000), 1500); }
   }
   setTimeout(backupDot, 300);
 }
@@ -152,7 +152,7 @@ function toast(msg, ms = 2600) {
 /* ---------- map ---------- */
 const protocol = new pmtiles.Protocol();
 maplibregl.addProtocol("pmtiles", protocol.tile);
-/* kartfilerna ligger i Cloudflare R2 (kartor.kummel.app); tilesBase i config.js, annars data/ i repot */
+/* kartfilerna ligger i Cloudflare R2 (kartor.sjokort.ax); tilesBase i config.js, annars data/ i repot */
 const TILES_BASE = (window.KUMMEL_CONFIG && KUMMEL_CONFIG.tilesBase) || "data/";
 const TILE_FILE = TILES_BASE === "data/" ? { chart: "chart-aland.pmtiles", rocks: "rocks-aland.pmtiles", lines: "lines-aland.pmtiles", marks: "marks.geojson", fairways: "fairways.json" } : { chart: "chart.pmtiles", rocks: "rocks.pmtiles", lines: "lines.pmtiles", marks: "marks.geojson", fairways: "fairways.json" };
 const tileUrl = k => new URL(TILES_BASE + TILE_FILE[k], location.href).href;
@@ -160,7 +160,7 @@ const CHART_URL = "pmtiles://" + tileUrl("chart");
 
 const EMPTY = { type: "FeatureCollection", features: [] };
 /* Lantmäteriverket i Finland (Maanmittauslaitos): flygbild och fastighetsgränser, kräver egen gratis API-nyckel */
-/* Lantmäteriverkets kartor går via vår mellanhand mml.kummel.app (nyckeln ligger hos Cloudflare); mmlKey i config.js bara som reserv */
+/* Lantmäteriverkets kartor går via vår mellanhand mml.sjokort.ax (nyckeln ligger hos Cloudflare); mmlKey i config.js bara som reserv */
 const MML_PROXY = (window.KUMMEL_CONFIG && KUMMEL_CONFIG.mmlProxy) || "";
 const mmlKey = () => MML_PROXY ? "proxy" : (window.KUMMEL_CONFIG && window.KUMMEL_CONFIG.mmlKey) || "";
 // skarp flygbild på mobilens täta skärm: halv rutstorlek ger en zoomnivå mer detalj (MML har flygbild till nivå 18)
@@ -779,7 +779,7 @@ function placeForm(p) {
     <label class="f">Typ<select id="pf-cat">${Object.entries(CATS).map(([k, c]) => `<option value="${k}" ${k === p.cat ? "selected" : ""}>${c.e} ${c.n}</option>`).join("")}</select></label>
     <label class="f">Anteckning<textarea id="pf-note" rows="3" placeholder="t.ex. Bra skydd vid sydvästlig vind, 3 m djup vid berget">${esc(p.note)}</textarea></label>
     <div class="muted">${fmtPosTxt(p)}${p.depth != null ? Tr` · djup enligt sjökortet ${p.depth}` : ""}</div>
-    <div class="private-note">🔒 Sparas bara i din telefon. Ingen annan ser den, inte heller vi som gör Kummel.</div>
+    <div class="private-note">🔒 Sparas bara i din telefon. Ingen annan ser den, inte heller vi som gör Sjökort.ax.</div>
     <div class="row"><button class="btn pri" id="pf-save">Spara</button>${p.id ? Tr`<button class="btn warn" id="pf-del">Ta bort</button><button class="btn" id="pf-nav">Rutt hit</button>` : ""}</div>`;
 }
 function newPlace(pos) {
@@ -892,7 +892,7 @@ function newPastCatch() {
     </div>
     <label class="f">Bete / metod<input id="pc-lure" placeholder="t.ex. jigg 10 cm"></label>
     <label class="f">Anteckning<textarea id="pc-note" rows="2"></textarea></label>
-    <div class="private-note">🔒 Sparas bara i din telefon. Ingen annan ser den, inte heller vi som gör Kummel.</div>
+    <div class="private-note">🔒 Sparas bara i din telefon. Ingen annan ser den, inte heller vi som gör Sjökort.ax.</div>
     <div class="row"><button class="btn pri" id="pc-save">Spara fångst här</button></div>
     <div class="muted">Väder, lufttryck, vattentemperatur och månfas hämtas för den tidpunkt du anger.</div>`, "pastcatch");
   $("#sheet").classList.add("compact");
@@ -933,7 +933,7 @@ function openCatch(id) {
         <div><b>${w.temp.toFixed(0)}°</b><span>Luft</span></div>
         <div><b>${w.moon.icon}</b><span>${w.moon.name}</span></div></div>` : Tr`<div class="muted">Hämtar väder … (sparas automatiskt när nätet finns)</div>`}
     </div>
-    <div class="private-note">🔒 Sparas bara i din telefon. Ingen annan ser den, inte heller vi som gör Kummel.</div>
+    <div class="private-note">🔒 Sparas bara i din telefon. Ingen annan ser den, inte heller vi som gör Sjökort.ax.</div>
     ${draft ? Tr`<div class="row"><button class="btn pri" id="cf-save">Spara fångst</button><button class="btn" id="cf-share">Spara och dela</button><button class="btn" id="cf-del">Avbryt</button></div>
       <div class="muted">Fångsten hamnar på kartan och i fångstloggen när du sparar.</div>`
     : Tr`<div class="row"><button class="btn pri" id="cf-save">Spara</button><button class="btn" id="cf-share">Dela fångst</button><button class="btn warn" id="cf-del">Ta bort</button></div>`}`, "catch:" + c.id);
@@ -1048,7 +1048,7 @@ async function catchCard(c, where) {
   g.save(); g.translate(L, fyB - 46); g.scale(.54, .54); rrect(g, 0, 0, 100, 100, 22); g.fillStyle = "#0f2a3d"; g.fill(); g.strokeStyle = "rgba(255,255,255,.25)"; g.lineWidth = 2; g.stroke();
   g.translate(50, 51); g.scale(.84, .84); g.translate(-50, -51);
   g.fillStyle = "#0053a5"; g.fill(new Path2D("M50 16 L80 84 L20 84 Z")); g.fillStyle = "#ffce00"; g.fillRect(18, 63, 64, 9); g.fillStyle = "#d21034"; g.fillRect(18, 65.6, 64, 3.8); g.restore();
-  g.fillStyle = "#fff"; g.font = `800 44px ${F}`; g.fillText("Kummel", L + 66, fyB - 10);
+  g.fillStyle = "#fff"; g.font = `800 44px ${F}`; g.fillText("Sjökort.ax", L + 66, fyB - 10);
   g.fillStyle = "#93a5ae"; g.font = `500 26px ${F}`; g.fillText(Tr`sjökort och fiske i skärgården`, L + 66, fyB + 26);
   g.fillStyle = "#f2c14e"; g.font = `800 42px ${F}`; g.fillText(SITE, W - L - g.measureText(SITE).width, fyB + 8);   // adressen syns för den som blir nyfiken
   return cv;
@@ -1063,7 +1063,7 @@ async function openShare(id, justSaved) {
       <option value="aland" ${sel === "aland" ? "selected" : ""}>Bara "${regionName(c)}"</option>
       <option value="exact" ${sel === "exact" ? "selected" : ""}>Exakt position (avslöjar platsen)</option></select></label>
     <div class="row"><button class="btn pri" id="sh-go">Dela</button><button class="btn" id="sh-save">Spara i Bilder</button><button class="btn" id="sh-back">Tillbaka</button></div>
-    <div class="muted">${justSaved ? Tr`Fångsten är sparad i din fångstlogg. ` : ""}Bilden skapas i telefonen. Inget laddas upp av Kummel.</div>`, "share");
+    <div class="muted">${justSaved ? Tr`Fångsten är sparad i din fångstlogg. ` : ""}Bilden skapas i telefonen. Inget laddas upp av Sjökort.ax.</div>`, "share");
   let cv = null;
   const where = () => ({ none: "", aland: regionName(c), exact: fmtPosTxt(c) })[$("#sh-where").value];
   const draw = async () => {
@@ -1077,7 +1077,7 @@ async function openShare(id, justSaved) {
   $("#sh-go").onclick = async () => {
     track("catch_shared", { where: $("#sh-where").value });
     const f = new File([await blob()], name, { type: "image/jpeg" });
-    const text = Tr`${Lx(c.species) || Tr`Fångst`}${c.kg ? " " + c.kg + " kg" : ""}${c.len ? " " + c.len + " cm" : ""} 🎣\nLoggad med Kummel: ${SITE}`;
+    const text = Tr`${Lx(c.species) || Tr`Fångst`}${c.kg ? " " + c.kg + " kg" : ""}${c.len ? " " + c.len + " cm" : ""} 🎣\nLoggad med Sjökort.ax: ${SITE}`;
     if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text }); } catch (e) {} }
     else { saveImg(f, name); toast(Tr`Bilden är sparad. Dela den från bilderna i telefonen.`, 3500); }
   };
@@ -2484,7 +2484,7 @@ map.on("moveend", () => { if (!wxOn) return; clearTimeout(wxGridT); wxGridT = se
 setInterval(() => { if (wxOn) { wxGrid = null; loadWxGrid(); loadWxObs(); } }, 10 * 60000);
 
 /* ---------- AIS (Digitraffic, öppen data) ---------- */
-const DT = { headers: { "Digitraffic-User": "Kummel/sjokort" } };
+const DT = { headers: { "Digitraffic-User": "Sjokort.ax/app" } };
 let aisT = null, aisMeta = {}, aisMetaAt = 0, aisShips = [];
 const SHIPCAT = t => t >= 60 && t < 70 ? "pass" : t >= 70 && t < 80 ? "cargo" : t >= 80 && t < 90 ? "tank" : t === 30 ? "fish" : t === 36 ? "sail" : t === 37 ? "leis" : (t >= 50 && t < 60) || t === 31 || t === 32 || t === 33 ? "serv" : "other";
 const CATNAME = { pass: Tr`Passagerarfartyg`, cargo: Tr`Lastfartyg`, tank: Tr`Tankfartyg`, fish: Tr`Fiskebåt`, sail: Tr`Segelbåt`, leis: Tr`Fritidsbåt`, serv: Tr`Lots, bogserare, räddning`, other: Tr`Övrigt` };
@@ -2755,11 +2755,11 @@ function openMenu() {
       <button class="btn" id="m-offline">Offlinekarta${S.offline ? Tr` (nedladdad)` : ""}</button>
       <button class="btn" id="m-night">${S.theme && S.theme !== "day" ? THEMES[S.theme] : Tr`Nattläge: av`}</button>
       <button class="btn" id="m-legend">Teckenförklaring</button>
-      <button class="btn" id="m-welcome">Så fungerar Kummel</button>
-      <button class="btn" id="m-about">Om Kummel</button>
+      <button class="btn" id="m-welcome">Så fungerar Sjökort.ax</button>
+      <button class="btn" id="m-about">Om Sjökort.ax</button>
       <div class="wxb-modes lang-pick" role="group" aria-label="Språk">${[["sv", "Svenska"], ["fi", "Suomi"], ["en", "English"]].map(([k, t]) => `<button data-lang="${k}" aria-pressed="${LANG === k}">${t}</button>`).join("")}</div>
     </div>
-    <div class="maker">${ALAND_FLAG} Kummel · en produkt från ${MAKER}, ${MAKER_TOWN}</div>`, "menu");
+    <div class="maker">${ALAND_FLAG} Sjökort.ax · en produkt från ${MAKER}, ${MAKER_TOWN}</div>`, "menu");
   $("#m-shipsearch").onclick = openShipSearch;
   if ($("#m-bk")) { $("#m-bk").onclick = openData; $("#m-bkoff").onclick = () => { S.bkOff = 1; save(); backupDot(); openMenu(); toast(Tr`Okej. Du hittar säkerhetskopian under Flytta och säkerhetskopiera.`, 3000); }; }
   $("#m-boats").onclick = openBoats; $("#m-places").onclick = openPlaces; $("#m-routes").onclick = openRoutes;
@@ -2838,11 +2838,11 @@ function routeForPlotter(pts) {
   for (tol = 3; out.length > GPX_MAX && tol < 2000; tol *= 1.5) out = simplifyLL(pts, tol);
   return { pts: out, tol: out === pts ? 0 : tol / 1.5 };
 }
-function gpxDoc(parts) { return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Kummel – www.kummel.app" xmlns="http://www.topografix.com/GPX/1/1">\n${parts.join("\n")}\n</gpx>\n`; }
+function gpxDoc(parts) { return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Sjökort.ax (https://sjokort.ax)" xmlns="http://www.topografix.com/GPX/1/1">\n${parts.join("\n")}\n</gpx>\n`; }
 function gpxRte(r, warn) {
   const { pts, tol } = routeForPlotter(r.pts); if (tol > 25 && warn) warn.push(r.name);
   const name = xesc(String(r.name || Tr`Rutt`).slice(0, 30));
-  return `<rte><name>${name}</name><desc>${xesc(r.name)} · Kummel</desc>${pts.map((p, i) => `<rtept lat="${(+p[0]).toFixed(6)}" lon="${(+p[1]).toFixed(6)}"><name>${i === 0 ? "START" : i === pts.length - 1 ? "MAL" : "K" + String(i).padStart(3, "0")}</name></rtept>`).join("")}</rte>`;
+  return `<rte><name>${name}</name><desc>${xesc(r.name)} · Sjökort.ax</desc>${pts.map((p, i) => `<rtept lat="${(+p[0]).toFixed(6)}" lon="${(+p[1]).toFixed(6)}"><name>${i === 0 ? "START" : i === pts.length - 1 ? "MAL" : "K" + String(i).padStart(3, "0")}</name></rtept>`).join("")}</rte>`;
 }
 function gpxWpt(p) { return `<wpt lat="${(+p.lat).toFixed(6)}" lon="${(+p.lng).toFixed(6)}"><name>${xesc(String(p.name || Tr`Plats`).slice(0, 30))}</name>${p.note ? `<desc>${xesc(p.note)}</desc>` : ""}<sym>${GPX_SYM[p.cat] || GPX_SYM.ovrigt}</sym></wpt>`; }
 function gpxTrk(t) { return `<trk><name>Tur ${new Date(t.start).toLocaleDateString(LOC)}</name><trkseg>${t.pts.map(p => `<trkpt lat="${p[0]}" lon="${p[1]}">${p[2] ? `<time>${new Date(p[2]).toISOString()}</time>` : ""}</trkpt>`).join("")}</trkseg></trk>`; }
@@ -2906,20 +2906,20 @@ function importGpx(text) {
 function openPlotter() {
   const nR = S.routes.length, nP = S.places.length, nT = S.tracks.length;
   openSheet(Tr`Kartplotter (GPX)`, Tr`
-    <div class="muted">Rita rutter och spara platser i Kummel hemma, och för över dem till plottern i båten. Det går också åt andra hållet. Kummel använder GPX, som nästan alla plottrar och navigationsappar kan läsa: Garmin, Raymarine, Simrad, B&amp;G, Lowrance, Furuno, Navionics med flera.</div>
-    <div class="card"><h3>Från Kummel till plottern</h3>
+    <div class="muted">Rita rutter och spara platser i Sjökort.ax hemma, och för över dem till plottern i båten. Det går också åt andra hållet. Sjökort.ax använder GPX, som nästan alla plottrar och navigationsappar kan läsa: Garmin, Raymarine, Simrad, B&amp;G, Lowrance, Furuno, Navionics med flera.</div>
+    <div class="card"><h3>Från Sjökort.ax till plottern</h3>
       <label class="row"><input type="checkbox" id="gx-r" ${nR ? "checked" : "disabled"}> Rutter (${nR})</label>
       <label class="row"><input type="checkbox" id="gx-p" ${nP ? "checked" : "disabled"}> Platser (${nP})</label>
       <label class="row"><input type="checkbox" id="gx-t" ${nT ? "" : "disabled"}> Turer från loggboken (${nT})</label>
       <div class="row"><button class="btn pri" id="gx-exp" ${nR + nP + nT ? "" : "disabled"}>Skapa GPX-fil</button></div>
       <div class="muted">Rutter med fler än ${GPX_MAX} punkter förenklas, eftersom många plottrar inte klarar fler per rutt. En enskild rutt kan du också exportera från Sparade rutter.</div></div>
-    <div class="card"><h3>Från plottern till Kummel</h3>
+    <div class="card"><h3>Från plottern till Sjökort.ax</h3>
       <label class="btn pri" style="text-align:center">Läs in GPX-fil<input type="file" id="gx-imp" hidden></label>
       <div class="muted">Rutter blir sparade rutter, waypoints blir platser och inspelade spår hamnar i loggboken. Inget du redan har tas bort.</div>
       <div class="muted" id="gx-msg"></div></div>
     <div class="card"><h3>Så gör du i plottern</h3><div class="muted">
       <b>Minneskort:</b> spara filen på ett SD- eller microSD-kort och sätt i det i plottern. Välj import under filer eller användardata. På Garmin läggs filen i mappen <b>Garmin/GPX</b> på kortet.<br>
-      <b>Via app:</b> många plottrar kan ta emot rutter från tillverkarens app i telefonen, till exempel Garmin ActiveCaptain eller C-MAP. Dela filen dit från Kummel.<br>
+      <b>Via app:</b> många plottrar kan ta emot rutter från tillverkarens app i telefonen, till exempel Garmin ActiveCaptain eller C-MAP. Dela filen dit från Sjökort.ax.<br>
       <b>Från plottern:</b> exportera rutter, waypoints eller spår till minneskortet som GPX och läs in filen här.</div></div>
     <div class="muted">Kontrollera alltid rutten i plottern innan du kör efter den.</div>`, "plotter");
   $("#gx-exp").onclick = () => {
@@ -3014,34 +3014,34 @@ function openData() {
     msg(Tr`Skapar kopia …`); let f = await backupFile(); msg("");
     if (navigator.canShare && !navigator.canShare({ files: [f] })) f = new File([await f.text()], f.name, { type: "text/plain" });   // vissa webbläsare delar bara "text"-filer
     if (navigator.canShare && navigator.canShare({ files: [f] })) {
-      try { await navigator.share({ files: [f], title: "Kummel-kopia", text: Tr`Öppna Kummel på den andra enheten: Meny → Flytta och säkerhetskopiera → Läs in kopia.` }); track("backup_export", { how: "share" }); backupDone(); backupDot(); } catch (e) {}
+      try { await navigator.share({ files: [f], title: "Sjökort.ax-kopia", text: Tr`Öppna Sjökort.ax på den andra enheten: Meny → Flytta och säkerhetskopiera → Läs in kopia.` }); track("backup_export", { how: "share" }); backupDone(); backupDot(); } catch (e) {}
     } else { downloadBlob(f.name, await f.text(), "application/json"); toast(Tr`Filen är sparad. Flytta den till den andra enheten och läs in den där.`, 4000); backupDone(); backupDot(); track("backup_export", { how: "file" }); }
   };
   $("#d-imp").onchange = async e => {
     const file = e.target.files[0]; if (!file) return;
     try { msg(Tr`Läser in …`); const r = await mergeBackup(JSON.parse(await file.text())); msg(r); toast(r, 4000); }
-    catch (err) { msg(""); toast(Tr`Filen kunde inte läsas. Välj en kopia som är gjord i Kummel.`); }
+    catch (err) { msg(""); toast(Tr`Filen kunde inte läsas. Välj en kopia som är gjord i Sjökort.ax.`); }
     e.target.value = "";
   };
 }
 function shareApp() {
   track("share_app");
-  const d = { title: "Kummel", text: Tr`Kummel – sjökort, sjöväder och fiske för Åland, Åboland och Nyland. Gratis i webbläsaren:`, url: SITE_URL };
+  const d = { title: "Sjökort.ax", text: Tr`Sjökort.ax – sjökort, sjöväder och fiske för Åland, Åboland och Nyland. Gratis i webbläsaren:`, url: SITE_URL };
   if (navigator.share) navigator.share(d).catch(() => {});
   else { try { navigator.clipboard.writeText(SITE_URL); toast(Tr`Adressen är kopierad: ` + SITE, 2500); } catch (e) { toast(SITE, 3000); } }
 }
 function openAbout() {
-  openSheet(Tr`Om Kummel`, Tr`
-    <div class="home-line">${ALAND_FLAG}<div><b>Kummel</b> är sjökortet för Åland, Åbolands skärgård och Nylands kust: djup, sjömärken, grynnor, sjöväder, rutter med ankomsttid och fiske. Byggt av båtfolk för de egna vattnen: från Ålands hav i väster, genom hela Åland och Åbolands skärgård med Åbo och Nådendal, längs Nylands kust förbi Hangö och Helsingfors till Pellinge utanför Borgå i öster.</div></div>
-    <div class="card"><h3>${SITE}</h3><div class="muted">Här finns Kummel alltid. Tipsa gärna båt- och fiskevänner.</div>
-      <div class="row"><button class="btn pri" id="ab-share">Dela Kummel</button><a class="btn" href="/om/" target="_blank" rel="noopener">Om Kummel på webben</a></div></div>
+  openSheet(Tr`Om Sjökort.ax`, Tr`
+    <div class="home-line">${ALAND_FLAG}<div><b>Sjökort.ax</b> är sjökortet för Åland, Åbolands skärgård och Nylands kust: djup, sjömärken, grynnor, sjöväder, rutter med ankomsttid och fiske. Byggt av båtfolk för de egna vattnen: från Ålands hav i väster, genom hela Åland och Åbolands skärgård med Åbo och Nådendal, längs Nylands kust förbi Hangö och Helsingfors till Pellinge utanför Borgå i öster.</div></div>
+    <div class="card"><h3>${SITE}</h3><div class="muted">Här finns Sjökort.ax alltid. Tipsa gärna båt- och fiskevänner.</div>
+      <div class="row"><button class="btn pri" id="ab-share">Dela Sjökort.ax</button><a class="btn" href="/om/" target="_blank" rel="noopener">Om Sjökort.ax på webben</a></div></div>
     <div class="card"><h3>Officiella källor</h3><div class="muted">Djup och sjökort: Traficom. Farleder, sjömärken, fyrar och vattentrafikmärken: Väylävirasto. Stenar, grund och flygbild: Lantmäteriverket. Vattenstånd och vattentemperatur: Meteorologiska institutet. Fartyg (AIS): Digitraffic. Väderprognos: Open-Meteo. Bakgrundskarta: OpenStreetMap. Sjökortet uppdateras varje vecka.</div></div>
     <div class="card"><h3>Kontakt</h3><div class="muted">Frågor, idéer eller fel i kartan? Mejla <a href="mailto:${CONTACT}">${CONTACT}</a>. Skriv gärna var felet finns, så rättar vi eller rapporterar vidare till rätt myndighet.</div></div>
-    <div class="card"><h3>Dina fiskeplatser är dina</h3><div class="muted">Platser, rutter, fångster och foton sparas bara i den här enheten. Kummel har ingen databas och inga konton, så ingen annan kan se dem, inte heller vi som gör appen. Det enda som lämnar telefonen är det du själv delar, och när du delar en fångst väljer du om platsen ska synas. För att hämta väder, vattenstånd och kartor skickas kartans position till respektive tjänst, men aldrig till oss. ${Tr`Kummel räknar antal besök utan kakor och utan personuppgifter (Cloudflare Web Analytics). `}${GA_ID ? Tr`Om du tillåter det räknas också anonymt vilka funktioner som används (Google Analytics), utan positioner eller fångster.` : ""}</div>
+    <div class="card"><h3>Dina fiskeplatser är dina</h3><div class="muted">Platser, rutter, fångster och foton sparas bara i den här enheten. Sjökort.ax har ingen databas och inga konton, så ingen annan kan se dem, inte heller vi som gör appen. Det enda som lämnar telefonen är det du själv delar, och när du delar en fångst väljer du om platsen ska synas. För att hämta väder, vattenstånd och kartor skickas kartans position till respektive tjänst, men aldrig till oss. ${Tr`Sjökort.ax räknar antal besök utan kakor och utan personuppgifter (Cloudflare Web Analytics). `}${GA_ID ? Tr`Om du tillåter det räknas också anonymt vilka funktioner som används (Google Analytics), utan positioner eller fångster.` : ""}</div>
       ${GA_ID ? Tr`<label class="row"><input type="checkbox" id="ab-stats" ${S.stats === 1 ? "checked" : ""}> Tillåt anonym statistik</label>` : ""}</div>
-    <div class="card"><h3>Tips</h3><div class="muted">Håll fingret på kartan för att spara en plats. Vrid kartan med två fingrar. Tryck på positionsknappen två gånger för kurs upp. Ställ in båtens djupgående under Meny → Båtar, så markeras grunt vatten för just din båt. Lägg till Kummel på hemskärmen så öppnas den som en app.</div></div>
-    <div class="disclaimer">Kummel är inte ett certifierat navigationshjälpmedel. Ruttförslag och varningar är hjälpmedel: föraren ansvarar alltid för navigeringen. Sjökortsdata från Traficom (CC BY 4.0) är inte avsedd för navigering.</div>
-    <div class="maker" style="flex-direction:column;gap:2px"><div>Kummel är en produkt från <b>${MAKER}</b>, ${MAKER_TOWN}</div><div>FO-nummer ${MAKER_ID} · version 0.2</div></div>`, "about");
+    <div class="card"><h3>Tips</h3><div class="muted">Håll fingret på kartan för att spara en plats. Vrid kartan med två fingrar. Tryck på positionsknappen två gånger för kurs upp. Ställ in båtens djupgående under Meny → Båtar, så markeras grunt vatten för just din båt. Lägg till Sjökort.ax på hemskärmen så öppnas den som en app.</div></div>
+    <div class="disclaimer">Sjökort.ax är inte ett certifierat navigationshjälpmedel. Ruttförslag och varningar är hjälpmedel: föraren ansvarar alltid för navigeringen. Sjökortsdata från Traficom (CC BY 4.0) är inte avsedd för navigering.</div>
+    <div class="maker" style="flex-direction:column;gap:2px"><div>Sjökort.ax är en produkt från <b>${MAKER}</b>, ${MAKER_TOWN}</div><div>FO-nummer ${MAKER_ID} · version 0.2</div></div>`, "about");
   $("#ab-share").onclick = shareApp;
   const st = $("#ab-stats"); if (st) st.onchange = () => { setStats(st.checked); toast(st.checked ? Tr`Tack! Statistiken är på.` : Tr`Statistiken är avstängd.`, 2000); };
 }
@@ -3120,13 +3120,13 @@ function openAnchor() {
       <div class="card"><div class="muted">Längst bort</div><b id="an-max" style="font-size:22px">${Math.round(anchorMax)} m</b></div></div>
     <label class="f">Larmgräns: <b id="an-rv">${r} m</b><input type="range" id="an-r" min="15" max="250" step="5" value="${r}"></label>
     <div class="row"><button class="btn" id="an-show">Visa på kartan</button><button class="btn" id="an-test">Testa larmet</button><button class="btn warn" id="an-off">Ta upp ankaret</button></div>
-    <div class="callout"><b>Viktigt:</b> larmet fungerar bara när Kummel är öppen och skärmen är tänd. Låser du telefonen eller byter app kan larmet inte gå. Sätt telefonen på laddning och stäng av ljudlöst läge, annars hörs inte larmet.</div>`
+    <div class="callout"><b>Viktigt:</b> larmet fungerar bara när Sjökort.ax är öppen och skärmen är tänd. Låser du telefonen eller byter app kan larmet inte gå. Sätt telefonen på laddning och stäng av ljudlöst läge, annars hörs inte larmet.</div>`
   : Tr`
     <div>Sätt ankarpunkten när ankaret ligger på botten. Om båten hamnar utanför cirkeln, eller om GPS:en tystnar, larmar telefonen med ljud och vibration.</div>
     <label class="f">Larmgräns: <b id="an-rv">${r} m</b><input type="range" id="an-r" min="15" max="250" step="5" value="${r}"></label>
     <div class="muted">Tumregel: utsläppt lina eller kätting plus båtens längd, och lite marginal.</div>
     <div class="row"><button class="btn pri" id="an-here">Sätt ankare vid båten</button><button class="btn" id="an-cross">Vid korset</button></div>
-    <div class="callout"><b>Viktigt:</b> larmet fungerar bara när Kummel är öppen och skärmen är tänd. Låser du telefonen eller byter app kan larmet inte gå. Sätt telefonen på laddning och stäng av ljudlöst läge, annars hörs inte larmet. Kummel ersätter inte ankarvakt.</div>`, "anchor");
+    <div class="callout"><b>Viktigt:</b> larmet fungerar bara när Sjökort.ax är öppen och skärmen är tänd. Låser du telefonen eller byter app kan larmet inte gå. Sätt telefonen på laddning och stäng av ljudlöst läge, annars hörs inte larmet. Sjökort.ax ersätter inte ankarvakt.</div>`, "anchor");
   $("#an-r").oninput = e => {
     $("#an-rv").textContent = e.target.value + " m";
     if (S.anchor) { S.anchor.r = +e.target.value; save(); anchorDraw(); anchorBar(); }
@@ -3224,7 +3224,7 @@ async function downloadOffline(withChart) {
     toast(Tr`Nedladdningen misslyckades: ` + (e.message || e), 4000);
   } finally { offBusy = false; if (sheetView === "offline") openOffline(); }
 }
-// sjökortet flyttade till kartor.kummel.app och utökades: gamla offlinefiler tas bort och användaren ombeds ladda ner på nytt
+// sjökortet flyttade till kartor.sjokort.ax och utökades: gamla offlinefiler tas bort och användaren ombeds ladda ner på nytt
 (async () => {
   try {
     if (!S.offline || !("caches" in window)) return;
@@ -3246,7 +3246,7 @@ async function openOffline() {
   const o = S.offline, mb = n => (n / 1048576).toFixed(0) + " MB";
   const z = map.getZoom(), n = landTiles(viewBox()).length, tooBig = n > 6000;
   let est = "";
-  try { const e = await navigator.storage.estimate(); est = Tr`Använt för Kummel: ${mb(e.usage)}.`; } catch (e) {}
+  try { const e = await navigator.storage.estimate(); est = Tr`Använt för Sjökort.ax: ${mb(e.usage)}.`; } catch (e) {}
   openSheet(Tr`Offlinekarta`, Tr`
     <div>Spara sjökortet så att kartan fungerar utan täckning ute i skärgården. Sjökortet (djup, sjömärken, stenar och grund) sparas för hela området från Åland till Borgå, cirka 160 MB. Landkartan sparas i detalj för området du ser nu. Ladda ner över wifi.</div>
     ${o ? Tr`<div class="card"><h3>Sparad ${new Date(o.date).toLocaleDateString(LOC)}</h3><div class="muted">${mb(o.bytes)} · ${o.areas.length} ${o.areas.length === 1 ? Tr`område` : Tr`områden`} med detaljerad landkarta</div></div>` : ""}
@@ -3257,7 +3257,7 @@ async function openOffline() {
       ${o ? Tr`<button class="btn pri" id="off-add" ${tooBig ? "disabled" : ""}>Spara området du ser</button><button class="btn" id="off-upd">Uppdatera sjökortet</button><button class="btn warn" id="off-del">Ta bort</button>`
           : Tr`<button class="btn pri" id="off-dl" ${tooBig ? "disabled" : ""}>Ladda ner (ca 80–120 MB)</button>`}
     </div>
-    <div class="muted">Gör det helst på wifi. Väder, AIS och flygbild kräver fortfarande nät. På iPhone fungerar det bäst när Kummel ligger på hemskärmen, annars kan Safari rensa sparad data om appen inte används på ett tag. ${est}</div>`, "offline");
+    <div class="muted">Gör det helst på wifi. Väder, AIS och flygbild kräver fortfarande nät. På iPhone fungerar det bäst när Sjökort.ax ligger på hemskärmen, annars kan Safari rensa sparad data om appen inte används på ett tag. ${est}</div>`, "offline");
   if (o) { $("#off-add").onclick = () => downloadOffline(false); $("#off-upd").onclick = () => downloadOffline(true); $("#off-del").onclick = deleteOffline; }
   else $("#off-dl").onclick = () => downloadOffline(true);
 }
@@ -3284,7 +3284,7 @@ function unpackRoute(code) {
 }
 async function shareRoute(r) {
   const url = SITE_URL + "#rutt=" + packRoute(r), nm = routeStats(r.pts.map(p => ({ lat: p[0], lng: p[1] }))).nm.toFixed(1);
-  const text = Tr`Rutt i Kummel: ${r.name} (${nm} nm). Öppna länken så ser du den på sjökortet:`;
+  const text = Tr`Rutt i Sjökort.ax: ${r.name} (${nm} nm). Öppna länken så ser du den på sjökortet:`;
   track("route_shared", { points: r.pts.length });
   if (navigator.share) { try { await navigator.share({ title: r.name, text, url }); } catch (e) {} }
   else { try { await navigator.clipboard.writeText(text + " " + url); toast(Tr`Länken är kopierad. Klistra in den i ett meddelande.`, 3500); } catch (e) { prompt(Tr`Kopiera länken:`, url); } }
@@ -3579,7 +3579,7 @@ function track(name, params) { if (gaOn && window.gtag) { try { gtag("event", na
 function askStats() {
   if (!GA_ID || S.stats === 0 || S.stats === 1 || !termsOk() || $("#statsask")) return;
   const d = document.createElement("div"); d.id = "statsask";
-  d.innerHTML = Tr`<div><b>Får Kummel räkna besök?</b><div class="muted">Anonym statistik över vilka funktioner som används hjälper oss att göra Kummel bättre. Inga positioner eller fångster skickas. Du kan ändra dig under Om Kummel.</div></div>
+  d.innerHTML = Tr`<div><b>Får Sjökort.ax räkna besök?</b><div class="muted">Anonym statistik över vilka funktioner som används hjälper oss att göra Sjökort.ax bättre. Inga positioner eller fångster skickas. Du kan ändra dig under Om Sjökort.ax.</div></div>
     <div class="row"><button class="btn pri" id="sa-yes">Ja, gärna</button><button class="btn" id="sa-no">Nej tack</button></div>`;
   document.body.appendChild(d);
   $("#sa-yes").onclick = () => { setStats(true); d.remove(); };
@@ -3589,11 +3589,11 @@ function askStats() {
 /* ---------- välkomstruta första gången ---------- */
 const TERMS_V = 1;   // höj när villkoren ändras, så måste alla godkänna på nytt
 function termsOk() { return S.termsOk >= TERMS_V; }
-/* rundtur: vad knapparna gör (Meny → Så fungerar Kummel, eller länken i välkomstrutan) */
+/* rundtur: vad knapparna gör (Meny → Så fungerar Sjökort.ax, eller länken i välkomstrutan) */
 function openTour() {
   const ic = id => `<span class="wl-ic${id === "#b-fish" ? " fish" : ""}">${$(id).querySelector("svg").outerHTML}</span>`;
   const row = (id, txt) => `<div class="wl-row">${ic(id)}<div>${txt}</div></div>`;
-  openSheet(Tr`Så fungerar Kummel`, Tr`
+  openSheet(Tr`Så fungerar Sjökort.ax`, Tr`
     <div class="home-line">${ALAND_FLAG}<div>Välj <b>Båttur</b> eller <b>Fiske</b> uppe till vänster. Rutan uppe till höger visar vinden, tryck på den för hela vädret.</div></div>
     <div class="wl">
       ${row("#b-locate", Tr`<b>Min position.</b> Ett tryck: kartan följer båten. Två tryck: kurs upp.`)}
@@ -3608,7 +3608,7 @@ function openTour() {
     <div class="card"><h3>Fiske</h3><div class="wl">
       ${row("#b-fish", Tr`<b>Fisk!</b> Ett tryck när du får napp sparar plats, tid, väder och vattentemperatur. Lägg till art, storlek och foto när du har tid, och dela fångsten som bild.`)}
     </div><div class="muted" style="margin-top:6px">Finns i läget <b>Fiske</b>. Där ser du också branta kanter och ett fiskeläge efter väder, tryck och måne.</div></div>
-    <div class="muted">Håll fingret på kartan för att spara en plats. Kummel finns alltid på <b>${SITE}</b>. Lägg till den på hemskärmen (Dela → Lägg till på hemskärmen) så öppnas den som en app.</div>
+    <div class="muted">Håll fingret på kartan för att spara en plats. Sjökort.ax finns alltid på <b>${SITE}</b>. Lägg till den på hemskärmen (Dela → Lägg till på hemskärmen) så öppnas den som en app.</div>
     <div class="row"><button class="btn" id="tr-close">Stäng</button></div>`, "tour");
   setSheetState($("#sheet"), 2);
   $("#tr-close").onclick = closeSheet;
@@ -3616,9 +3616,9 @@ function openTour() {
 /* välkomstruta: villkor, din båt, kom igång. Knappförklaringarna finns i rundturen. */
 function openWelcome() {
   const must = !termsOk(), b = boat();
-  openSheet(Tr`Välkommen till Kummel`, Tr`
+  openSheet(Tr`Välkommen till Sjökort.ax`, Tr`
     <div class="home-line">${ALAND_FLAG}<div>Sjökort, sjöväder och rutter för Åland, Åbolands skärgård och Nylands kust, från Eckerö i väster till Pellinge utanför Borgå i öster.</div></div>
-    <div class="warnbox"><b>Kummel är inte ett sjökort för navigering.</b> Appen är ett hjälpmedel för planering och överblick, inte certifierad för navigering. Djup, sjömärken, ruttförslag, ankomsttider och väder kan vara felaktiga, ofullständiga eller inaktuella. Använd alltid officiella, uppdaterade sjökort och gott sjömanskap. Du som förare ansvarar själv för navigeringen och för båtens säkerhet. Kummel tillhandahålls av AsterIQ Ab (Mariehamn, FO-nummer 3553529-1) gratis och i befintligt skick, utan garantier.</div>
+    <div class="warnbox"><b>Sjökort.ax är inte ett sjökort för navigering.</b> Appen är ett hjälpmedel för planering och överblick, inte certifierad för navigering. Djup, sjömärken, ruttförslag, ankomsttider och väder kan vara felaktiga, ofullständiga eller inaktuella. Använd alltid officiella, uppdaterade sjökort och gott sjömanskap. Du som förare ansvarar själv för navigeringen och för båtens säkerhet. Sjökort.ax tillhandahålls av AsterIQ Ab (Mariehamn, FO-nummer 3553529-1) gratis och i befintligt skick, utan garantier.</div>
     <div class="card"><h3>Din båt</h3>
       <div class="muted">Med djupgåendet markeras vatten som är för grunt för just din båt.</div>
       <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:6px">
@@ -3632,7 +3632,7 @@ function openWelcome() {
     ${must ? "" : Tr`<button class="btn" id="wl-tour" style="align-self:flex-start">Så fungerar knapparna</button>`}`, "welcome");
   setSheetState($("#sheet"), 2);
   $("#sheet").classList.toggle("locked", must); document.body.classList.toggle("terms", must);
-  const ok = () => { const first = !termsOk(); S.termsOk = TERMS_V; S.welcomed = 1; save(); if (first) { setTimeout(() => toast(Tr`Tips: Meny → Så fungerar Kummel visar vad knapparna gör`, 3500), 2500); setTimeout(askStats, 7000); } setTimeout(openSharedRoute, 400); $("#sheet").classList.remove("locked"); document.body.classList.remove("terms"); };
+  const ok = () => { const first = !termsOk(); S.termsOk = TERMS_V; S.welcomed = 1; save(); if (first) { setTimeout(() => toast(Tr`Tips: Meny → Så fungerar Sjökort.ax visar vad knapparna gör`, 3500), 2500); setTimeout(askStats, 7000); } setTimeout(openSharedRoute, 400); $("#sheet").classList.remove("locked"); document.body.classList.remove("terms"); };
   $("#wl-btype").onchange = e => { boat().type = e.target.value; save(); renderBoatIcon(); };
   $("#wl-draft").onchange = e => { const v = parseFloat(String(e.target.value).replace(",", ".")); if (v >= 0 && v <= 5) { boat().draft = v; save(); boatChanged(); } };
   $("#wl-go").onclick = () => { ok(); closeSheet(); $("#b-locate").click(); };
