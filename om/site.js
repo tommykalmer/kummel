@@ -1,4 +1,4 @@
-/* Kummel – webbplatsens sidor: besöksstatistik (GA4) med samma samtycke som appen.
+/* Sjökort.ax – webbplatsens sidor: besöksstatistik (GA4) med samma samtycke som appen.
    Samtycket sparas i kummel.v1.stats (1 = ja, 0 = nej) och gäller både sidorna och appen. */
 (function () {
   var GA = (window.KUMMEL_CONFIG && window.KUMMEL_CONFIG.gaId) || "", KEY = "kummel.v1";
@@ -27,11 +27,11 @@
     setTimeout(function () {
       var d = document.createElement("div"); d.className = "consent";
       var T = {
-        sv: ["Får Kummel räkna besök?", "Anonym statistik över hur sidorna och appen används hjälper oss att göra Kummel bättre. Inga positioner skickas.", "Ja, gärna", "Nej tack"],
-        fi: ["Saako Kummel laskea käyntejä?", "Nimetön tilasto sivujen ja sovelluksen käytöstä auttaa meitä parantamaan Kummelia. Sijainteja ei lähetetä.", "Kyllä, mielelläni", "Ei kiitos"],
-        en: ["May Kummel count visits?", "Anonymous statistics on how the pages and the app are used help us make Kummel better. No positions are sent.", "Yes, sure", "No thanks"]
+        sv: ["Får Sjökort.ax räkna besök?", "Anonym statistik över hur sidorna och appen används hjälper oss att göra Sjökort.ax bättre. Inga positioner skickas.", "Ja, gärna", "Nej tack"],
+        fi: ["Saako Sjökort.ax laskea käyntejä?", "Nimetön tilasto sivujen ja sovelluksen käytöstä auttaa meitä parantamaan Sjökort.ax:ää. Sijainteja ei lähetetä.", "Kyllä, mielelläni", "Ei kiitos"],
+        en: ["May Sjökort.ax count visits?", "Anonymous statistics on how the pages and the app are used help us make Sjökort.ax better. No positions are sent.", "Yes, sure", "No thanks"]
       }[(document.documentElement.lang || "sv").slice(0, 2)] || null;
-      if (!T) T = ["Får Kummel räkna besök?", "Anonym statistik över hur sidorna och appen används hjälper oss att göra Kummel bättre. Inga positioner skickas.", "Ja, gärna", "Nej tack"];
+      if (!T) T = ["Får Sjökort.ax räkna besök?", "Anonym statistik över hur sidorna och appen används hjälper oss att göra Sjökort.ax bättre. Inga positioner skickas.", "Ja, gärna", "Nej tack"];
       d.innerHTML = '<div><b>' + T[0] + '</b><span>' + T[1] + '</span></div><div class="consent-b"><button class="btn" data-c="1">' + T[2] + '</button><button class="btn sec" data-c="0">' + T[3] + '</button></div>';
       d.addEventListener("click", function (e) { var b = e.target.closest("[data-c]"); if (!b) return; var y = b.getAttribute("data-c") === "1"; setStats(y ? 1 : 0); d.remove(); if (y) start(); });
       document.body.appendChild(d);

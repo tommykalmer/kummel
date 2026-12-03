@@ -8,7 +8,7 @@ LINES="depcnt steep"   # djupkurvor och branter: egen fil där inga linjer gallr
 # stenar: egen fil där inget gallras från zoom 11 (-B11)
 if [ -f build/rocks.geojsonl ]; then
   tippecanoe -o build/rocks-aland.pmtiles --force -Z11 -z14 -B11 --no-feature-limit --no-tile-size-limit \
-    --name "Kummel stenar Åland" --attribution "Maanmittauslaitos, CC BY 4.0" -L rocks:build/rocks.geojsonl 2>&1 | { grep -v "%" || true; } | tail -3
+    --name "Sjökort.ax stenar Åland" --attribution "Maanmittauslaitos, CC BY 4.0" -L rocks:build/rocks.geojsonl 2>&1 | { grep -v "%" || true; } | tail -3
   cp build/rocks-aland.pmtiles data/
 fi
 # zoomfilter per lager, t.ex. {"soundg": [">=", "$zoom", 12]}
@@ -17,7 +17,7 @@ largs=()
 for n in $LINES; do [ -f "build/layers/$n.geojsonl" ] && largs+=(-L "$n:build/layers/$n.geojsonl"); done
 if [ ${#largs[@]} -gt 0 ]; then
   tippecanoe -o build/lines-aland.pmtiles --force -Z11 -z14 --no-feature-limit --no-tile-size-limit --simplification=4 -j "$(zfilter $LINES)" \
-    --name "Kummel djupkurvor Åland" --attribution "Traficom, CC BY 4.0. Ej för navigering." "${largs[@]}" 2>&1 | { grep -v "%" || true; } | tail -3
+    --name "Sjökort.ax djupkurvor Åland" --attribution "Traficom, CC BY 4.0. Ej för navigering." "${largs[@]}" 2>&1 | { grep -v "%" || true; } | tail -3
   lsize=$(stat -c %s build/lines-aland.pmtiles)
   echo "- Djupkurvor och branter: $((lsize/1024/1024)) MB" >> data/chart-log.md
   cp build/lines-aland.pmtiles data/   # laddas upp till Cloudflare R2, ingen storleksgräns
@@ -30,7 +30,7 @@ names=$(for f in "${files[@]}"; do basename "$f" .geojsonl; done)
 tippecanoe -o build/chart-aland.pmtiles --force -P -j "$(zfilter $names)" \
   -Z5 -z14 --simplification=4 --detect-shared-borders \
   --drop-densest-as-needed --extend-zooms-if-still-dropping \
-  --name "Kummel sjökort Åland" \
+  --name "Sjökort.ax sjökort Åland" \
   --attribution "Traficom, Väylävirasto, CC BY 4.0. Ej för navigering." \
   "${args[@]}" 2>&1 | grep -v "%" | tail -20
 size=$(stat -c %s build/chart-aland.pmtiles)

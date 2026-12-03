@@ -19,7 +19,7 @@ for (const m of body.matchAll(/>([^<>]+)</g)) { const t = m[1].trim(); if (/[A-Z
 for (const m of body.matchAll(/\s(?:title|aria-label|placeholder)="([^"]+)"/g)) add(m[1], "index.html attr");
 // extras: data shown via Lx and chartstyle, page title
 ["Gädda", "Abborre", "Gös", "Havsöring", "Lax", "Sik", "Strömming", "Torsk", "Braxen", "Annan", "Fel på sjömärke", "Sjökort: Traficom",
- "Kummel – sjökort för Åland, Åboland och Nyland"].forEach(k => add(k, "extra"));
+ "Sjökort.ax – sjökort för Åland, Åboland och Nyland"].forEach(k => add(k, "extra"));
 const out = [...keys].map(([k, w]) => ({ k, w }));
 fs.writeFileSync(process.argv[3], JSON.stringify(out, null, 1));
 console.log(out.length, "keys,", out.reduce((a, x) => a + x.k.length, 0), "chars");

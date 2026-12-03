@@ -5,7 +5,7 @@ execSync(`node ${__dirname}/scan.js ${file} ${__dirname}/cands2.json`);
 let src = fs.readFileSync(file, "utf8");
 const cands = require(__dirname + "/cands2.json");
 const lines = src.split("\n");
-const SKIPTXT = new Set(["hård", "stilla", "lagom", "frisk", "Time", "Marina", "Anchor", "Fuel", "rock-under", "Kummel"]);
+const SKIPTXT = new Set(["hård", "stilla", "lagom", "frisk", "Time", "Marina", "Anchor", "Fuel", "rock-under", "Sjökort.ax"]);
 const SKIPLINE = /const (SPECIES|DAYS|MONTHS|COMPASS)\b|^\s*(fi|en): \[/;
 let n = 0;
 const keep = cands.filter(c => {
