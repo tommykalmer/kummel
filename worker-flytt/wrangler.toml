@@ -1,0 +1,8 @@
+name = "kummel-flytt"
+main = "flytt.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+routes = [
+  { pattern = "kummel.app/sw.js", zone_name = "kummel.app" },
+  { pattern = "www.kummel.app/sw.js", zone_name = "kummel.app" }
+]

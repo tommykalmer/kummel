@@ -1,0 +1,27 @@
+name: Cloudflare Worker (kummel.app → sjokort.ax)
+on:
+  push:
+    branches: [main]
+    paths: ["worker-flytt/**", ".github/workflows/worker-flytt.yml"]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Publicera Worker som stänger av den gamla service workern på kummel.app
+        working-directory: worker-flytt
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "Hemligheten CF_API_TOKEN saknas" | tee -a $GITHUB_STEP_SUMMARY; exit 0; fi
+          npx --yes wrangler@3.99.0 deploy
+      - name: Prova
+        run: |
+          sleep 20
+          for u in https://www.kummel.app/sw.js https://kummel.app/sw.js https://www.kummel.app/om/; do
+            curl -s -o /dev/null -w "$u: %{http_code} %{content_type} -> %{redirect_url}\n" "$u" | tee -a $GITHUB_STEP_SUMMARY
+          done
