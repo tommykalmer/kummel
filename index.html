@@ -63,6 +63,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .maplibregl-ctrl-attrib-button{filter:invert(1)}}
 .maplibregl-ctrl-bottom-left{bottom:calc(4px + var(--sab));left:var(--sal)}
 .maplibregl-ctrl-bottom-right{bottom:var(--sab);right:var(--sar);z-index:530}
+#attrib{position:fixed}#attrib:has(.maplibregl-compact-show){z-index:950}
 .maplibregl-ctrl-attrib.maplibregl-compact-show{background:var(--paper)!important;box-shadow:var(--shadow);max-width:calc(100vw - 20px - var(--sal) - var(--sar));line-height:1.35;padding:6px 30px 6px 10px}
 .maplibregl-ctrl-scale{background:var(--panel);border-color:var(--fg);color:var(--fg);font:600 11px var(--f-ui)}
 .maplibregl-canvas:focus{outline:none}
