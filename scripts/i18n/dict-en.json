@@ -669,5 +669,6 @@
  "Kl.": "Time",
  "Vind (byar)": "Wind (gusts)",
  "Våg": "Wave",
- "Solen går upp {0} och ner {1}": "Sunrise {0}, sunset {1}"
+ "Solen går upp {0} och ner {1}": "Sunrise {0}, sunset {1}",
+ "<div><b>Kummel heter nu Sjökort.ax</b><div class=\"muted\">Samma app, ny adress: sjokort.ax. Har du appen på hemskärmen, lägg gärna till den på nytt. Sparade båtar, platser och fångster finns tyvärr kvar på den gamla adressen och följde inte med.</div></div>\n    <div class=\"row\"><button class=\"btn pri\" id=\"ma-ok\">OK</button></div>": "<div><b>Kummel is now Sjökort.ax</b><div class=\"muted\">Same app, new address: sjokort.ax. If you have the app on your home screen, please add it again. Saved boats, places and catches unfortunately stayed at the old address and did not move with it.</div></div>\n    <div class=\"row\"><button class=\"btn pri\" id=\"ma-ok\">OK</button></div>"
 }

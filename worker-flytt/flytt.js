@@ -10,7 +10,7 @@ self.addEventListener("activate", e => e.waitUntil((async () => {
   try { await self.registration.unregister(); } catch (err) {}
   const list = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
   for (const c of list) {
-    try { const u = new URL(c.url); await c.navigate("https://sjokort.ax" + u.pathname + u.search + u.hash); } catch (err) {}
+    try { const u = new URL(c.url); await c.navigate("https://sjokort.ax" + u.pathname + "?fran=kummel" + u.hash); } catch (err) {}
   }
 })()));
 `;
@@ -24,6 +24,6 @@ export default {
         "Cache-Control": "no-store, max-age=0"
       } });
     }
-    return Response.redirect("https://sjokort.ax" + url.pathname + url.search, 301);
+    return Response.redirect("https://sjokort.ax" + url.pathname + "?fran=kummel", 301);
   }
 };

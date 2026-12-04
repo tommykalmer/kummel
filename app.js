@@ -53,6 +53,12 @@ let draftCatch = null;
 let wl = null;   // vattenstånd {cm, at, station, km, obs:[{t,v}], fc:[{t,v}]}   // fångst som inte är sparad än (Fisk! utan att trycka Spara)
 let S = load();
 if (new URLSearchParams(location.search).get("lang") === LANG) S.lang = LANG;   // kom från en sida på ett visst språk
+/* kom via vidarebefordringen från kummel.app (?fran=kummel): visa rutan om den nya adressen en gång */
+if (new URLSearchParams(location.search).get("fran") === "kummel") {
+  if (!S.movedSeen) { S.movedNote = 1; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  const q = new URLSearchParams(location.search); q.delete("fran");
+  history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
+}
 function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
@@ -3575,6 +3581,19 @@ function setStats(on) {
 }
 /* track("namn", {…}): en händelse i statistiken. Gör ingenting utan samtycke. */
 function track(name, params) { if (gaOn && window.gtag) { try { gtag("event", name, params || {}); } catch (e) {} } }
+/* Kummel heter nu Sjökort.ax: en ruta som visas en gång för dem som kom från kummel.app, fram till att den gamla adressen försvinner */
+const MOVED_UNTIL = Date.UTC(2027, 9, 1);
+function showMoved(then) {
+  if (S.movedNote !== 1 || S.movedSeen || Date.now() > MOVED_UNTIL || !termsOk() || $("#movedask") || $("#statsask")) return false;
+  const d = document.createElement("div"); d.id = "movedask";
+  d.innerHTML = Tr`<div><b>Kummel heter nu Sjökort.ax</b><div class="muted">Samma app, ny adress: sjokort.ax. Har du appen på hemskärmen, lägg gärna till den på nytt. Sparade båtar, platser och fångster finns tyvärr kvar på den gamla adressen och följde inte med.</div></div>
+    <div class="row"><button class="btn pri" id="ma-ok">OK</button></div>`;
+  document.body.appendChild(d);
+  $("#ma-ok").onclick = () => { S.movedSeen = 1; S.movedNote = 0; save(); d.remove(); if (then) setTimeout(then, 1500); };
+  return true;
+}
+/* nästa ruta: först den om ny adress, sedan frågan om statistik */
+function nextNotice() { if (!showMoved(askStats)) askStats(); }
 /* fråga en gång (när statistik finns och villkoren är godkända) */
 function askStats() {
   if (!GA_ID || S.stats === 0 || S.stats === 1 || !termsOk() || $("#statsask")) return;
@@ -3632,7 +3651,7 @@ function openWelcome() {
     ${must ? "" : Tr`<button class="btn" id="wl-tour" style="align-self:flex-start">Så fungerar knapparna</button>`}`, "welcome");
   setSheetState($("#sheet"), 2);
   $("#sheet").classList.toggle("locked", must); document.body.classList.toggle("terms", must);
-  const ok = () => { const first = !termsOk(); S.termsOk = TERMS_V; S.welcomed = 1; save(); if (first) { setTimeout(() => toast(Tr`Tips: Meny → Så fungerar Sjökort.ax visar vad knapparna gör`, 3500), 2500); setTimeout(askStats, 7000); } setTimeout(openSharedRoute, 400); $("#sheet").classList.remove("locked"); document.body.classList.remove("terms"); };
+  const ok = () => { const first = !termsOk(); S.termsOk = TERMS_V; S.welcomed = 1; save(); if (first) { setTimeout(() => toast(Tr`Tips: Meny → Så fungerar Sjökort.ax visar vad knapparna gör`, 3500), 2500); setTimeout(nextNotice, 7000); } setTimeout(openSharedRoute, 400); $("#sheet").classList.remove("locked"); document.body.classList.remove("terms"); };
   $("#wl-btype").onchange = e => { boat().type = e.target.value; save(); renderBoatIcon(); };
   $("#wl-draft").onchange = e => { const v = parseFloat(String(e.target.value).replace(",", ".")); if (v >= 0 && v <= 5) { boat().draft = v; save(); boatChanged(); } };
   $("#wl-go").onclick = () => { ok(); closeSheet(); $("#b-locate").click(); };
@@ -3678,7 +3697,7 @@ applyRails();
 setMode(S.mode);
 if (S.layers.ais) setAis(true);
 if (S.anchor) { anchorBar(); startGps(); keepAwake(); toast(Tr`Ankarlarmet är på`, 2000); }
-statsOn(); setTimeout(askStats, 4000);
+statsOn(); setTimeout(nextNotice, 4000);
 setTimeout(() => loadWaterLevel(), 2500);
 $("#wlbar").onclick = openWaterLevel;
 if (S.compassSlow) { if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function") document.addEventListener("click", () => setCompass(true), { once: true }); else setCompass(true); }
