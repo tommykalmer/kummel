@@ -1,0 +1,10 @@
+name: Test omdirigering
+on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          for u in http://kummel.app/ http://www.kummel.app/ https://kummel.app/ https://www.kummel.app/ http://sjokort.ax/ https://sjokort.ax/; do
+            echo "== $u (Googlebot)"; curl -sI -A "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" "$u" | grep -iE "^(HTTP|location|server|cf-ray)" || true
+          done
