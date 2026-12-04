@@ -1275,11 +1275,23 @@ function endPickStart() { if (!pickStart) return; pickStart.bar.remove(); pickSt
 document.addEventListener("keydown", e => { if (e.key === "Escape" && pickStart) endPickStart(); });
 
 /* ---------- linjal: mät avstånd och bäring mellan punkter på kartan ---------- */
-let meas = null;   // { pts, bar } medan man mäter
+let meas = null;   // { pts, bar, mk } medan man mäter (mk = flyttbara punkter)
 const fmtDist = nm => nm < .3 ? `${Math.round(nm * NM)} m` : `${nm.toFixed(2).replace(".", DEC)} nm`;
 const brg3 = b => String(Math.round(b) % 360).padStart(3, "0") + "°";
-function measDraw() {
+/* punkterna är flyttbara markörer: dra i en punkt för att flytta den */
+function measMarkers() {
+  meas.mk.forEach(m => m.remove()); meas.mk = [];
+  meas.pts.forEach((q, i) => {
+    const el = document.createElement("div"); el.className = "meas-dot";
+    const m = new maplibregl.Marker({ element: el, draggable: true }).setLngLat(lnglat(q)).addTo(map);
+    m.on("drag", () => { meas.pts[i] = ll(m.getLngLat()); measDraw(false); });
+    m.on("dragend", () => { meas.pts[i] = ll(m.getLngLat()); measDraw(false); });
+    meas.mk.push(m);
+  });
+}
+function measDraw(rebuild = true) {
   if (!meas) { setData("measure", EMPTY); return; }
+  if (rebuild) measMarkers();
   const p = meas.pts, f = [];
   let tot = 0;
   if (p.length > 1) f.push({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: p.map(lnglat) } });
@@ -1287,11 +1299,10 @@ function measDraw() {
     const a = p[i - 1], b = p[i], d = distNm(a, b); tot += d;
     f.push({ type: "Feature", properties: { k: "lbl", lbl: `${fmtDist(d)}\n${brg3(bearing(a, b))}` }, geometry: { type: "Point", coordinates: [(a.lng + b.lng) / 2, (a.lat + b.lat) / 2] } });
   }
-  p.forEach(q => f.push({ type: "Feature", properties: { k: "pt" }, geometry: { type: "Point", coordinates: lnglat(q) } }));
   setData("measure", { type: "FeatureCollection", features: f });
   meas.bar.querySelector(".m-t").innerHTML = p.length < 2 ? (p.length ? Tr`Tryck där mätningen ska sluta` : Tr`Tryck på kartan där du vill börja mäta`)
     : fmtDist(tot) + (tot >= .3 ? ` <small>(${(tot * NM / 1000).toFixed(2).replace(".", DEC)} km)</small>` : "");
-  meas.bar.querySelector(".m-s").textContent = p.length < 2 ? Tr`Linjal: avstånd och bäring` : p.length === 2 ? Tr`Bäring ${brg3(bearing(p[0], p[1]))} · tryck för fler punkter` : Tr`${p.length - 1} sträckor · tryck för fler punkter`;
+  meas.bar.querySelector(".m-s").textContent = p.length < 2 ? Tr`Linjal: avstånd och bäring` : p.length === 2 ? Tr`Bäring ${brg3(bearing(p[0], p[1]))} · dra i punkterna eller tryck för fler` : Tr`${p.length - 1} sträckor · dra i punkterna eller tryck för fler`;
   meas.bar.querySelector('[data-a="undo"]').disabled = !p.length;
 }
 function startMeasure() {
@@ -1303,17 +1314,18 @@ function startMeasure() {
     <div class="pickbar-b"><button class="btn sec" data-a="undo">Ångra</button><button class="btn" data-a="done">Klar</button></div>`;
   bar.onclick = e => { const a = e.target.closest("[data-a]")?.dataset.a; if (a === "undo") { meas.pts.pop(); measDraw(); } else if (a === "done") endMeasure(); };
   document.body.appendChild(bar);
-  meas = { pts: [], bar }; map.doubleClickZoom.disable();
+  meas = { pts: [], bar, mk: [] }; map.doubleClickZoom.disable();
   $("#b-ruler").setAttribute("aria-pressed", "true"); measDraw(); track("measure");
 }
 function endMeasure() {
   if (!meas) return;
-  meas.bar.remove(); meas = null; map.doubleClickZoom.enable();
+  meas.bar.remove(); meas.mk.forEach(m => m.remove()); meas = null; map.doubleClickZoom.enable();
   $("#b-ruler").setAttribute("aria-pressed", "false"); measDraw();
 }
 // tryck på kartan medan linjalen är på: lägg en punkt, och låt inget annat (sjömärken, platser, fartyg) öppnas
 document.addEventListener("click", e => {
   if (!meas || !e.target.closest("#map") || e.target.closest(".maplibregl-ctrl")) return;
+  if (e.target.closest(".meas-dot")) { e.stopPropagation(); e.preventDefault(); return; }   // tryck eller drag på en punkt: ingen ny punkt
   e.stopPropagation(); e.preventDefault();
   const r = map.getContainer().getBoundingClientRect();
   meas.pts.push(ll(map.unproject([e.clientX - r.left, e.clientY - r.top]))); measDraw();
