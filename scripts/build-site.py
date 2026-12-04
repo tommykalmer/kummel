@@ -62,7 +62,7 @@ def page_sv(path,title,desc,body,lds=()):
 <link rel="stylesheet" href="/om/site.css?v=7">
 <script src="/config.js" defer></script>
 <script src="/om/site.js?v=2" defer></script>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "a2d2b8a2b7594062bd448afc0260661d"}}'></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "3f3e416ad06f4780975ad063dab95a4f"}}'></script>
 {ld}
 </head>
 <body>
