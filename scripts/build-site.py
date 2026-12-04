@@ -20,6 +20,9 @@ ICONS={
  'share':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
  'cloud':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z"/></svg>',
  'search':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>',
+ 'ruler':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>',
+ 'mob':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 4v4.5M12 15.5V20M4 12h4.5M15.5 12H20"/></svg>',
+ 'moon':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
  'ship':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l5 8-1 12H8L7 10z"/></svg>',
 }
 def card(ic,t,p): return f'<div class="card"><div class="ic">{ICONS[ic]}</div><h3>{t}</h3><p>{p}</p></div>'
@@ -176,6 +179,9 @@ body=f'''<section class="hero"><div class="wrap">
 {card('plotter','Till och från kartplottern','Rita rutter och spara platser hemma, och för över dem till plottern i båten som GPX. Rutter, waypoints och spår från plottern kan läsas in i Sjökort.ax.')}
 {card('ship','Fartyg i realtid','Färjor och andra fartyg med namn, fart, kurs och destination, och ett foto på fartyget. Sök på namnet så visar kartan var fartyget är just nu.')}
 {card('log','Loggbok','Tryck på Spela in så sparas turen med distans, tid och fart. Se den på kartan efteråt eller spara den som GPX.')}
+{card('ruler','Linjal: avstånd och bäring','Tryck ut punkter på kartan så visas avstånd och bäring för varje sträcka och hela vägen. Dra i punkterna för att flytta dem.')}
+{card('mob','Man överbord','Ett tryck markerar platsen. Sjökort.ax visar sedan avstånd och kurs tillbaka, och hur länge sedan det hände.')}
+{card('moon','Nattläge','Mörk karta eller rött ljus för kvällen, så att ögonen behåller mörkerseendet.')}
 {card('lock','Dina fiskeplatser är dina','Platser, rutter, loggbok och fångster sparas bara i din telefon. Ingen databas, inga konton. Ingen annan kan se dem, inte heller vi.')}
 </div></div></section>
 

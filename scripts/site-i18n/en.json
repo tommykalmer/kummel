@@ -315,5 +315,11 @@
  "Aktuellt vattenstånd på Åland, i Åboland och Nyland med prognos från Meteorologiska institutet, och sjöväder med vind, byar, regn, våghöjd och vattentemperatur över skärgården.": "Current water levels in Åland, the Turku archipelago and Uusimaa with forecasts from the Finnish Meteorological Institute, and marine weather with wind, gusts, rain, wave height and water temperature across the archipelago.",
  "Vattenstånd och sjöväder": "Water level and marine weather",
  "Meteorologiska institutet": "Finnish Meteorological Institute",
- "Lufttryck": "Air pressure"
+ "Lufttryck": "Air pressure",
+ "Linjal: avstånd och bäring": "Ruler: distance and bearing",
+ "Tryck ut punkter på kartan så visas avstånd och bäring för varje sträcka och hela vägen. Dra i punkterna för att flytta dem.": "Tap points on the map to see the distance and bearing of each leg and the whole way. Drag the points to move them.",
+ "Man överbord": "Man overboard",
+ "Ett tryck markerar platsen. Sjökort.ax visar sedan avstånd och kurs tillbaka, och hur länge sedan det hände.": "One tap marks the spot. Sjökort.ax then shows the distance and course back, and how long ago it happened.",
+ "Nattläge": "Night mode",
+ "Mörk karta eller rött ljus för kvällen, så att ögonen behåller mörkerseendet.": "A dark map or red light for the evening, so your eyes keep their night vision."
 }
