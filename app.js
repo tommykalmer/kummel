@@ -244,6 +244,8 @@ const attribCtl = new maplibregl.AttributionControl({ compact: true });
   if (uc) attribCtl._updateCompact = () => { const el = attribCtl._container, had = el.classList.contains("maplibregl-compact"); uc();
     if (!had && el.classList.contains("maplibregl-compact")) { el.classList.remove("maplibregl-compact-show"); el.removeAttribute("open"); } }; }
 map.addControl(attribCtl, "bottom-right");
+/* källrutan ligger i en egen ruta direkt i sidan, så att den öppnade texten hamnar ovanför fart, kurs och position och inte bakom dem */
+{ const box = document.createElement("div"); box.id = "attrib"; box.className = "maplibregl-ctrl-bottom-right"; document.body.appendChild(box); box.appendChild(attribCtl._container); }
 /* källrutan: alltid hopfälld från start, stängs själv efter en stund när man öppnat den */
 const attribEl = () => document.querySelector(".maplibregl-ctrl-attrib");
 function foldAttrib() { const el = attribEl(); if (!el) return; el.classList.remove("maplibregl-compact-show"); el.removeAttribute("open"); }
