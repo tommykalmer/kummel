@@ -315,5 +315,11 @@
  "Aktuellt vattenstånd på Åland, i Åboland och Nyland med prognos från Meteorologiska institutet, och sjöväder med vind, byar, regn, våghöjd och vattentemperatur över skärgården.": "Ajantasainen vedenkorkeus Ahvenanmaalla, Turun saaristossa ja Uudellamaalla Ilmatieteen laitoksen ennusteella, sekä merisää tuulineen, puuskineen, sateineen, aallonkorkeuksineen ja veden lämpötiloineen koko saaristossa.",
  "Vattenstånd och sjöväder": "Vedenkorkeus ja merisää",
  "Meteorologiska institutet": "Ilmatieteen laitos",
- "Lufttryck": "Ilmanpaine"
+ "Lufttryck": "Ilmanpaine",
+ "Linjal: avstånd och bäring": "Viivain: etäisyys ja suunta",
+ "Tryck ut punkter på kartan så visas avstånd och bäring för varje sträcka och hela vägen. Dra i punkterna för att flytta dem.": "Napauta pisteitä kartalle, niin näet etäisyyden ja suunnan jokaiselle osuudelle ja koko matkalle. Siirrä pisteitä vetämällä.",
+ "Man överbord": "Mies yli laidan",
+ "Ett tryck markerar platsen. Sjökort.ax visar sedan avstånd och kurs tillbaka, och hur länge sedan det hände.": "Yksi napautus merkitsee paikan. Sjökort.ax näyttää sen jälkeen etäisyyden ja suunnan takaisin sekä sen, kuinka kauan tapahtumasta on kulunut.",
+ "Nattläge": "Yötila",
+ "Mörk karta eller rött ljus för kvällen, så att ögonen behåller mörkerseendet.": "Tumma kartta tai punainen valo iltaan, jotta silmät säilyttävät pimeänäön."
 }
