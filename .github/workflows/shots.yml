@@ -35,7 +35,7 @@ jobs:
           lang = os.environ.get('LANG_IN', 'sv'); d = 'om/img' if lang == 'sv' else f'om/img/{lang}'; os.makedirs(d, exist_ok=True)
           for f in glob.glob('shots-raw/*.png'):
               n = os.path.basename(f)[:-4]; im = Image.open(f).convert('RGB')
-              w = 1600 if 'dator' in n else 585
+              w = 1600 if 'dator' in n else 540 if n == 'fangst' else 585
               im.resize((w, int(im.height * w / im.width)), Image.LANCZOS).save(f'{d}/{n}.webp', 'WEBP', quality=80, method=6)
               print(n, im.size)
           PY
