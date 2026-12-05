@@ -48,11 +48,11 @@ const SHOTS = [
 (async () => {
   const b = await chromium.launch();
   for (const s of SHOTS) {
-    const c = await b.newContext(s.dev);
+    const c = await b.newContext({ ...s.dev, locale: { sv: "sv-FI", fi: "fi-FI", en: "en-GB" }[LANG] || "sv-FI" });
     await c.route("https://www.googletagmanager.com/**", r => r.abort());
     await c.addInitScript(([v, g, base, props, wxm, mode]) => localStorage.setItem("kummel.v1", JSON.stringify({ termsOk: 9, welcomed: 1, stats: 0, v2: 1, v3: 1, autoAck: 1, layersSeen: 1, a2hsTip: 1, bkOff: 1, mode: mode || "tur", view: v, wxMode: wxm || "wind", layers: { base, props, detail: false, detailZoom: 13, soundings: true, groups: g || {} } })), [s.view, s.groups, s.base || "sat", !!s.props, s.wx, s.mode]);
     const p = await c.newPage(); p.on("pageerror", e => console.log("ERR", e.message));
-    await p.goto("http://localhost:8766/index.html" + (LANG !== "sv" ? "?lang=" + LANG : "")); await p.waitForTimeout(4000);
+    await p.goto("http://localhost:8766/index.html?lang=" + LANG);   // alltid språket uttryckligen, annars väljer appen webbläsarens språk (engelska i GitHub Actions) await p.waitForTimeout(4000);
     await p.evaluate(v => { try { setFollow(false, true); } catch (e) {} map.jumpTo({ center: [v.lng, v.lat], zoom: v.z, bearing: 0 }); }, s.view);
     await p.waitForTimeout(9000);
     if (s.card) {
