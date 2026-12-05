@@ -38,6 +38,10 @@ const SHOTS = [
   { name: "gpx", dev: { ...devices["iPhone 13"], deviceScaleFactor: 2 }, view: { lat: 60.045, lng: 19.985, z: 12 }, base: "chart",
     run: `openPlotter(); await sleep(1500); setSheetState($("#sheet"), 2, true); await sleep(600);` },
   { name: "dator", dev: { viewport: { width: 1440, height: 860 }, deviceScaleFactor: 1.5 }, view: { lat: 60.0835, lng: 19.962, z: 13.2 }, base: "chart" },
+  // fiskeläget nära Mariehamn: branta kanter, stenar och djupkurvor (sidan Fiske)
+  { name: "fiskekarta", dev: { ...devices["iPhone 13"], deviceScaleFactor: 2 }, view: { lat: 60.0905, lng: 19.9255, z: 14.6 }, base: "chart", mode: "fiske" },
+  // delad fångstbild, ritad av appen själv på rätt språk (ingen skärmbild)
+  { name: "fangst", dev: { ...devices["iPhone 13"], deviceScaleFactor: 2 }, view: { lat: 60.05, lng: 19.95, z: 11 }, base: "chart", card: true },
   { name: "karta", dev: { ...devices["iPhone 13"], deviceScaleFactor: 2 }, view: { lat: 60.045, lng: 19.985, z: 12.8 }, base: "chart" },
   { name: "flode-dator", dev: { viewport: { width: 1440, height: 860 }, deviceScaleFactor: 1.5 }, view: { lat: 60.05, lng: 21.9, z: 7.4 }, base: "chart", wx: "flow" },
 ].filter(s => !ONLY.length || ONLY.includes(s.name));
@@ -51,6 +55,16 @@ const SHOTS = [
     await p.goto("http://localhost:8766/index.html" + (LANG !== "sv" ? "?lang=" + LANG : "")); await p.waitForTimeout(4000);
     await p.evaluate(v => { try { setFollow(false, true); } catch (e) {} map.jumpTo({ center: [v.lng, v.lat], zoom: v.z, bearing: 0 }); }, s.view);
     await p.waitForTimeout(9000);
+    if (s.card) {
+      const lure = { sv: "Kustwobbler", fi: "Rannikkovaappu", en: "Coastal wobbler" }[LANG] || "Kustwobbler";
+      const url = await p.evaluate(async lure => {
+        const c = { id: "shot", t: new Date(2026, 10, 9, 20, 42).getTime(), lat: 60.05, lng: 19.95, species: "Havsöring", kg: "2.1", len: "58", lure,
+          wx: { wind: 6, dir: 247, sst: 8.4, pTrend: -1, moon: moonPhase(new Date(2026, 10, 9)) } };
+        const cv = await catchCard(c, regionName(c)); return cv.toDataURL("image/png");
+      }, lure);
+      fs.writeFileSync(path.join(OUT, s.name + ".png"), Buffer.from(url.split(",")[1], "base64")); console.log("card", s.name);
+      await c.close(); continue;
+    }
     if (s.wx) { await p.click("#b-wx"); await p.waitForTimeout(8000); }
     if (s.run) { try { await p.evaluate(`(async () => { const sleep = ms => new Promise(r => setTimeout(r, ms)); ${s.run} })()`); } catch (e) { console.log("ERR run", s.name, e.message); } }
     if (s.tapDepth) { const vp = p.viewportSize(); await p.mouse.click(vp.width * .42, vp.height * .45); await p.waitForTimeout(2500); }
