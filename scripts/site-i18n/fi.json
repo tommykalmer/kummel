@@ -321,5 +321,13 @@
  "Man överbord": "Mies yli laidan",
  "Ett tryck markerar platsen. Sjökort.ax visar sedan avstånd och kurs tillbaka, och hur länge sedan det hände.": "Yksi napautus merkitsee paikan. Sjökort.ax näyttää sen jälkeen etäisyyden ja suunnan takaisin sekä sen, kuinka kauan tapahtumasta on kulunut.",
  "Nattläge": "Yötila",
- "Mörk karta eller rött ljus för kvällen, så att ögonen behåller mörkerseendet.": "Tumma kartta tai punainen valo iltaan, jotta silmät säilyttävät pimeänäön."
+ "Mörk karta eller rött ljus för kvällen, så att ögonen behåller mörkerseendet.": "Tumma kartta tai punainen valo iltaan, jotta silmät säilyttävät pimeänäön.",
+ "Kartlager": "Karttatasot",
+ "Visa det du behöver, dölj resten": "Näytä mitä tarvitset, piilota loput",
+ "Kartan anpassar sig efter turen. Välj sjökort, flygbild eller gatukarta som grund och slå på eller av varje lager för sig: farleder, sjömärken, stenar och grund, djupkurvor, ljussektorer, fartbegränsningar, branter för fisket, fartyg i realtid och fastighetsgränser. Flygbild med farlederna ovanpå när du letar efter en badvik, rent och tydligt när du kör i mörker.": "Kartta mukautuu matkaan. Valitse pohjaksi merikartta, ilmakuva tai katukartta ja kytke jokainen taso päälle tai pois erikseen: väylät, merimerkit, kivet ja matalikot, syvyyskäyrät, loistosektorit, nopeusrajoitukset, jyrkänteet kalastukseen, alukset reaaliajassa ja kiinteistörajat. Ilmakuva ja väylät päällä, kun etsit uimapoukamaa, selkeä ja yksinkertainen näkymä, kun ajat pimeässä.",
+ "Tre grundkartor: sjökort, flygbild och gatukarta": "Kolme pohjakarttaa: merikartta, ilmakuva ja katukartta",
+ "Ett tiotal lager som du slår på och av var för sig": "Kymmenkunta tasoa, jotka kytket päälle ja pois erikseen",
+ "Djupsiffror bara där det är grundare än din båt": "Syvyysluvut vain siellä, missä on matalampaa kuin veneesi tarvitsee",
+ "Dina val sparas till nästa gång": "Valintasi tallentuvat seuraavaa kertaa varten",
+ "Kartlager: välj grundkarta och vad som ska synas": "Karttatasot: valitse pohjakartta ja mitä näytetään"
 }
