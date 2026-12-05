@@ -2722,7 +2722,7 @@ function openLayers() {
     <div class="card"><h3>Visa på kartan</h3>
       <div class="row" style="gap:8px;margin-bottom:4px"><button class="btn sm" id="ly-all">Välj alla</button><button class="btn sm" id="ly-none">Avmarkera alla</button></div>
       ${[["fairways", Tr`Farleder, ledlinjer och farledsdjup`], ["marks", Tr`Sjömärken och fyrar`], ["rocks", Tr`Stenar och grund`], ["sectors", Tr`Ljussektorer`], ["contours", Tr`Djupkurvor`], ["satdepth", Tr`Djupfärg på flygfotot`], ["limits", Tr`Fartbegränsningar och förbudsområden`], ["land", Tr`Ortnamn, vägar och hus`], ["steep", Tr`Branter (syns i läget Fiske)`]].filter(([g]) => applies(g)).map(([g, t]) => `<label class="row"><input type="checkbox" data-grp="${g}" ${(S.layers.groups || {})[g] !== false ? "checked" : ""}> ${t}</label>`).join("")}
-      ${applies("soundings") ? `<label class="row"><input type="checkbox" id="ly-snd" ${S.layers.soundings ? "checked" : ""}> Djupsiffror${S.layers.base === "sat" ? Tr` (bara grundare än din båt)` : ""}</label>` : ""}
+      ${applies("soundings") ? `<label class="row"><input type="checkbox" id="ly-snd" ${S.layers.soundings ? "checked" : ""}> ${S.layers.base === "sat" ? Tr`Djupsiffror (bara grundare än din båt)` : Tr`Djupsiffror`}</label>` : ""}
       <label class="row"><input type="checkbox" id="ly-ais" ${S.layers.ais ? "checked" : ""}> AIS-fartyg i realtid</label>
       <label class="row"><input type="checkbox" id="ly-prop" ${S.layers.props ? "checked" : ""} ${mmlKey() ? "" : "disabled"}> Fastighetsgränser (när du zoomar in)</label>
     </div>

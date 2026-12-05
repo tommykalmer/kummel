@@ -672,5 +672,7 @@
  "Solen går upp {0} och ner {1}": "Aurinko nousee {0} ja laskee {1}",
  "<div><b>Kummel heter nu Sjökort.ax</b><div class=\"muted\">Samma app, ny adress: sjokort.ax. Har du appen på hemskärmen, lägg gärna till den på nytt. Sparade båtar, platser och fångster finns tyvärr kvar på den gamla adressen och följde inte med.</div></div>\n    <div class=\"row\"><button class=\"btn pri\" id=\"ma-ok\">OK</button></div>": "<div><b>Kummel on nyt Sjökort.ax</b><div class=\"muted\">Sama sovellus, uusi osoite: sjokort.ax. Jos sovellus on kotinäytölläsi, lisää se sinne uudelleen. Tallennetut veneet, paikat ja saaliit jäivät valitettavasti vanhaan osoitteeseen eivätkä siirtyneet mukana.</div></div>\n    <div class=\"row\"><button class=\"btn pri\" id=\"ma-ok\">OK</button></div>",
  "Bäring {0} · dra i punkterna eller tryck för fler": "Suunta {0} · vedä pisteitä tai napauta lisätäksesi",
- "{0} sträckor · dra i punkterna eller tryck för fler": "{0} osuutta · vedä pisteitä tai napauta lisätäksesi"
+ "{0} sträckor · dra i punkterna eller tryck för fler": "{0} osuutta · vedä pisteitä tai napauta lisätäksesi",
+ "Djupsiffror": "Syvyysluvut",
+ "Djupsiffror (bara grundare än din båt)": "Syvyysluvut (vain venettäsi matalammat)"
 }
