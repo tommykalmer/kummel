@@ -38,6 +38,9 @@ const SHOTS = [
   { name: "gpx", dev: { ...devices["iPhone 13"], deviceScaleFactor: 2 }, view: { lat: 60.045, lng: 19.985, z: 12 }, base: "chart",
     run: `openPlotter(); await sleep(1500); setSheetState($("#sheet"), 2, true); await sleep(600);` },
   { name: "dator", dev: { viewport: { width: 1440, height: 860 }, deviceScaleFactor: 1.5 }, view: { lat: 60.0835, lng: 19.962, z: 13.2 }, base: "chart" },
+  // kartlagren öppna över flygbilden (sidan Om)
+  { name: "lager", dev: { ...devices["iPhone 13"], deviceScaleFactor: 2 }, view: { lat: 60.098, lng: 19.968, z: 12.5 },
+    run: `openLayers(); await sleep(1500); setSheetState($("#sheet"), 2, true); await sleep(600);` },
   // fiskeläget nära Mariehamn: branta kanter, stenar och djupkurvor (sidan Fiske)
   { name: "fiskekarta", dev: { ...devices["iPhone 13"], deviceScaleFactor: 2 }, view: { lat: 60.0905, lng: 19.9255, z: 14.6 }, base: "chart", mode: "fiske" },
   // delad fångstbild, ritad av appen själv på rätt språk (ingen skärmbild)
