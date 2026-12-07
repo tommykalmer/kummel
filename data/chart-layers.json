@@ -1319,12 +1319,12 @@
     "20210"
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:15:43Z",
-    "2026-12-03T00:25:35Z",
-    "2026-12-03T00:24:59Z",
-    "2026-12-03T00:24:58Z",
-    "2026-12-03T00:15:44Z",
-    "2026-12-03T00:15:46Z"
+    "2026-12-07T06:46:27Z",
+    "2026-12-07T06:55:29Z",
+    "2026-12-07T06:55:01Z",
+    "2026-12-07T06:46:29Z",
+    "2026-12-07T06:38:53Z",
+    "2026-12-07T06:56:03Z"
    ],
    "jnro": [
     "4455",
@@ -1413,7 +1413,10 @@
     "112276"
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:03:21Z"
+    "2026-12-07T11:43:27Z",
+    "2026-12-07T11:43:28Z",
+    "2026-12-07T11:43:30Z",
+    "2026-12-07T11:43:29Z"
    ]
   }
  },
@@ -1642,12 +1645,12 @@
     "Väri: Punainen, Väritys: Yksivärinen, Muoto: Tuntematon, Pintamateriaali: , Kummelin tunnus: , Korkeus (m): , Leveys (m): , Korkeus maasta (m): 15, Korkeus vedestä: 19"
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:11:07Z",
-    "2026-12-03T00:12:45Z",
-    "2026-12-03T00:12:52Z",
-    "2026-12-03T00:12:54Z",
-    "2026-12-03T00:13:52Z",
-    "2026-12-03T00:15:46Z"
+    "2026-12-07T06:42:44Z",
+    "2026-12-07T06:44:05Z",
+    "2026-12-07T06:44:11Z",
+    "2026-12-07T06:44:12Z",
+    "2026-12-07T06:44:59Z",
+    "2026-12-07T06:46:29Z"
    ],
    "vaylan_nimi": [
     "[2930: Gustaf Dalen-Kalkskär-väylä](vaylat:jnro=2930)\\n[3255: Utö-Naantali väylä](vaylat:jnro=3255)",
@@ -1808,12 +1811,11 @@
     "4640"
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:28:27Z",
-    "2026-12-03T00:28:29Z",
-    "2026-12-03T00:28:28Z",
-    "2026-12-03T00:28:26Z",
-    "2026-12-03T00:28:25Z",
-    "2026-12-03T00:28:30Z"
+    "2026-12-07T06:59:55Z",
+    "2026-12-07T06:59:57Z",
+    "2026-12-07T06:59:56Z",
+    "2026-12-07T06:59:54Z",
+    "2026-12-07T06:59:53Z"
    ],
    "vaylan_nimi": [
     "[4065: Hangon kappelisataman väylä](vaylat:jnro=4065)",
@@ -1869,11 +1871,11 @@
   "fields": {
    "id": [
     13,
-    25,
-    49,
-    254,
+    26,
+    50,
     255,
-    256
+    256,
+    257
    ],
    "turvalaitenumero": [
     "6312",
@@ -2062,12 +2064,12 @@
     "Väri: Punainen, Väritys: Yksivärinen, Muoto: Lieriömäinen, Pintamateriaali: , Kummelin tunnus: , Korkeus (m): , Leveys (m): , Korkeus maasta (m): , Korkeus vedestä: "
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:17:38Z",
-    "2026-12-03T00:20:42Z",
-    "2026-12-03T00:25:40Z",
-    "2026-12-03T00:10:17Z",
-    "2026-12-03T00:10:21Z",
-    "2026-12-03T00:10:46Z"
+    "2026-12-07T06:48:05Z",
+    "2026-12-07T06:50:34Z",
+    "2026-12-07T06:55:34Z",
+    "2026-12-07T06:42:04Z",
+    "2026-12-07T06:42:07Z",
+    "2026-12-07T06:42:26Z"
    ],
    "vaylan_nimi": [
     "[2650: Saaristomeri (avomeri)](vaylat:jnro=2650)",
@@ -2266,10 +2268,8 @@
     "[3267: Raumankarin väylä](vaylat:jnro=3267)"
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:27:09Z",
-    "2026-12-03T00:27:10Z",
-    "2026-12-03T00:27:11Z",
-    "2026-12-03T00:27:08Z"
+    "2026-12-07T06:56:44Z",
+    "2026-12-07T06:56:45Z"
    ]
   }
  },
@@ -2390,12 +2390,11 @@
     "4950"
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:28:26Z",
-    "2026-12-03T00:28:29Z",
-    "2026-12-03T00:28:27Z",
-    "2026-12-03T00:28:25Z",
-    "2026-12-03T00:28:28Z",
-    "2026-12-03T00:28:30Z"
+    "2026-12-07T06:59:54Z",
+    "2026-12-07T06:59:56Z",
+    "2026-12-07T06:59:53Z",
+    "2026-12-07T06:59:55Z",
+    "2026-12-07T06:59:57Z"
    ],
    "vaylan_nimi": [
     "[5135: Kalbådagrundin pohjoisenpuolen väylä](vaylat:jnro=5135)",
@@ -2514,12 +2513,12 @@
     11516
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:01:07Z",
-    "2026-12-03T00:01:08Z",
-    "2026-12-03T00:01:11Z",
-    "2026-12-03T00:03:59Z",
-    "2026-12-03T00:04:05Z",
-    "2026-12-03T00:04:13Z"
+    "2026-12-07T06:34:37Z",
+    "2026-12-07T06:34:39Z",
+    "2026-12-07T06:34:40Z",
+    "2026-12-07T06:37:09Z",
+    "2026-12-07T06:37:14Z",
+    "2026-12-07T06:37:19Z"
    ],
    "paivamerkkipintamateriaalikoodi": [
     6,
@@ -2675,7 +2674,8 @@
     "Tullsundet"
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:27:07Z"
+    "2026-12-07T06:56:42Z",
+    "2026-12-07T06:56:43Z"
    ],
    "vaylan_nimi": [
     "[4465: Dragesvikenin veneväylä](vaylat:jnro=4465)",
@@ -2765,12 +2765,12 @@
     "111988"
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:03:21Z",
-    "2026-12-03T00:03:25Z",
-    "2026-12-03T00:03:22Z",
-    "2026-12-03T00:03:23Z",
-    "2026-12-03T00:03:24Z",
-    "2026-12-03T00:03:26Z"
+    "2026-12-07T06:36:50Z",
+    "2026-12-07T06:36:55Z",
+    "2026-12-07T06:36:51Z",
+    "2026-12-07T06:36:52Z",
+    "2026-12-07T06:36:53Z",
+    "2026-12-07T06:36:54Z"
    ]
   }
  },
@@ -2846,12 +2846,12 @@
     "1"
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:28:11Z",
-    "2026-12-03T00:28:17Z",
-    "2026-12-03T00:28:15Z",
-    "2026-12-03T00:28:10Z",
-    "2026-12-03T00:28:20Z",
-    "2026-12-03T00:28:18Z"
+    "2026-12-07T06:59:19Z",
+    "2026-12-07T06:59:38Z",
+    "2026-12-07T06:59:31Z",
+    "2026-12-07T06:59:16Z",
+    "2026-12-07T06:59:46Z",
+    "2026-12-07T06:59:41Z"
    ],
    "vaylan_nimi": [
     "[4455: Etelä-Suomen talviväylä, Porkkala-Helsinki](vaylat:jnro=4455)",
@@ -3018,12 +3018,12 @@
     11696
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:11:07Z",
-    "2026-12-03T00:12:45Z",
-    "2026-12-03T00:12:52Z",
-    "2026-12-03T00:12:54Z",
-    "2026-12-03T00:13:52Z",
-    "2026-12-03T00:15:46Z"
+    "2026-12-07T06:42:44Z",
+    "2026-12-07T06:44:05Z",
+    "2026-12-07T06:44:11Z",
+    "2026-12-07T06:44:12Z",
+    "2026-12-07T06:44:59Z",
+    "2026-12-07T06:46:29Z"
    ]
   }
  },
@@ -3135,7 +3135,7 @@
     "Långnäsin satama"
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:28:25Z"
+    "2026-12-07T06:59:52Z"
    ],
    "id": [
     2325,
@@ -3284,7 +3284,7 @@
     "På NV sidan av Nåtö"
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:28:25Z"
+    "2026-12-07T06:59:52Z"
    ],
    "id": [
     2350,
@@ -3428,7 +3428,7 @@
     "Humalkari"
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:28:25Z"
+    "2026-12-07T06:59:52Z"
    ],
    "id": [
     2370,
@@ -3575,7 +3575,7 @@
     "Vähä-Varestus"
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:28:25Z"
+    "2026-12-07T06:59:52Z"
    ],
    "id": [
     2310,
@@ -3722,7 +3722,7 @@
     "Finbo"
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:28:25Z"
+    "2026-12-07T06:59:52Z"
    ],
    "id": [
     2340,
@@ -3872,7 +3872,7 @@
     "Paavastenkari"
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:28:25Z"
+    "2026-12-07T06:59:52Z"
    ],
    "id": [
     147,
@@ -3976,12 +3976,12 @@
     "k"
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:01:05Z",
-    "2026-12-03T00:01:07Z",
-    "2026-12-03T00:01:11Z",
-    "2026-12-03T00:01:13Z",
-    "2026-12-03T00:03:27Z",
-    "2026-12-03T00:03:59Z"
+    "2026-12-07T06:34:36Z",
+    "2026-12-07T06:34:37Z",
+    "2026-12-07T06:34:39Z",
+    "2026-12-07T06:34:40Z",
+    "2026-12-07T06:34:41Z",
+    "2026-12-07T06:36:56Z"
    ],
    "jnro": [
     "4005",
@@ -4122,12 +4122,12 @@
     "5160"
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:02:57Z",
-    "2026-12-03T00:02:43Z",
-    "2026-12-03T00:02:31Z",
-    "2026-12-03T00:02:56Z",
-    "2026-12-03T00:02:33Z",
-    "2026-12-03T00:01:22Z"
+    "2026-12-07T06:36:25Z",
+    "2026-12-07T06:36:11Z",
+    "2026-12-07T06:35:58Z",
+    "2026-12-07T06:36:24Z",
+    "2026-12-07T06:36:01Z",
+    "2026-12-07T06:34:48Z"
    ],
    "vaylan_nimi": [
     "[5240: Sandholmen-Finnholmarna](vaylat:jnro=5240)",
@@ -4294,7 +4294,8 @@
     "Svartholmen itäpuoli"
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:27:07Z"
+    "2026-12-07T06:56:42Z",
+    "2026-12-07T06:56:43Z"
    ],
    "vaylan_nimi": [
     "[4215: Torsön väylä](vaylat:jnro=4215)",
@@ -4408,7 +4409,8 @@
     "Karhusalmi"
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:27:07Z"
+    "2026-12-07T06:56:42Z",
+    "2026-12-07T06:56:43Z"
    ],
    "vaylan_nimi": [
     "[4465: Dragesvikenin veneväylä](vaylat:jnro=4465)",
@@ -4437,54 +4439,52 @@
   "name": "vesivaylatiedot:vesivaylien_turvalaiteviat_kauppamerenkulku",
   "title": "Vesiväylien turvalaiteviat kauppamerenkulunväylät",
   "layer": "vesivaylien_turvalaiteviat_kauppamerenkulku",
-  "count": 13,
+  "count": 15,
   "geom": {
-   "Point": 13
+   "Point": 15
   },
   "fields": {
    "vikaid": [
-    "-2139921113",
+    "-2139920884",
+    "-2139920885",
+    "-2139920886",
+    "-2139920887",
     "-2139921139",
-    "-2139921145",
-    "-2139921152",
-    "-2139921389",
-    "-2139922830"
+    "-2139921152"
    ],
    "vikatyyppikoodi": [
     "1022541008",
-    "1022541002",
     "1022541006",
     "1022541001",
     "1022541007",
     "1022541004"
    ],
    "turvalaitenumero": [
-    "20128",
+    "12513",
+    "12514",
+    "21392",
+    "89801",
     "6673",
-    "11515",
-    "11590",
-    "3413",
-    "3412"
+    "11515"
    ],
    "turvalaitenimifi": [
-    "Tupalahti",
+    "Trutlandet",
+    "Pentarn 1",
+    "Kuiva Hevonen",
+    "Kuiva Hevonen 1",
     "Strömmingsgrundet",
-    "Haru Bredgrund",
-    "Nuottasaari ylempi",
-    "Tervsund ylempi",
-    "Tervsund alempi"
+    "Haru Bredgrund"
    ],
    "turvalaitenimisv": [
-    "Tupalahti",
+    "Trutlandet",
+    "Pentarn 1",
+    "Torra Hästen",
+    "Torra Hästen 1",
     "Strömmingsgrundet",
-    "Haru Bredgrund",
-    "Notholmen övre",
-    "Tervsund övre",
-    "Tervsund nedre"
+    "Haru Bredgrund"
    ],
    "vikatyyppifi": [
     "Turvalaitetyö",
-    "Valo virheellinen",
     "Rikkoutunut",
     "Valo pimeä",
     "Näkymäeste",
@@ -4492,7 +4492,6 @@
    ],
    "vikatyyppisv": [
     "Underhåll",
-    "Felaktigt ljus",
     "Söndrig",
     "Ljuset slocknat",
     "Synlighetshinder",
@@ -4500,25 +4499,24 @@
    ],
    "vikatyyppien": [
     "Under maintenance",
-    "Light unreliable",
     "Damaged",
     "Light unlit",
     "Not visible",
     "Destroyed/Missing"
    ],
    "kirjausaika": [
-    "2026-10-21T17:00:00",
+    "2026-12-07T09:03:28",
+    "2026-12-07T09:02:29",
+    "2026-12-07T09:00:51",
+    "2026-12-07T08:58:49",
     "2026-10-19T09:26:19",
-    "2026-10-17T14:20:19",
-    "2026-10-16T18:03:18",
-    "2026-08-27T10:13:35",
-    "2026-04-15T10:22:59"
+    "2026-10-16T18:03:18"
    ],
    "vaylaluokitus": [
     "kauppamerenkulku"
    ],
    "irrotuspvm": [
-    "2026-12-03T21:08:32.647Z"
+    "2026-12-07T15:37:32.583Z"
    ]
   }
  },
@@ -4527,67 +4525,52 @@
   "name": "vesivaylatiedot:vesivaylien_turvalaiteviat_matalavaylat",
   "title": "Vesiväylien turvalaiteviat matalaväylät",
   "layer": "vesivaylien_turvalaiteviat_matalavaylat",
-  "count": 4,
+  "count": 2,
   "geom": {
-   "Point": 4
+   "Point": 2
   },
   "fields": {
    "vikaid": [
     "-2139920899",
-    "-2139921083",
-    "-2139921296",
     "-2139927215"
    ],
    "vikatyyppikoodi": [
     "1022541004",
-    "1022541008",
-    "1022541006",
     "1022541005"
    ],
    "turvalaitenumero": [
     "38298",
-    "12379",
     "21045"
    ],
    "turvalaitenimifi": [
     "Skabban pohjoinen",
-    "Hanasaari itäinen",
     "Klippan"
    ],
    "turvalaitenimisv": [
     "Skabban nord",
-    "Hanasaari itäinen",
     "Klippan"
    ],
    "vikatyyppifi": [
     "Tuhoutunut/kadonnut",
-    "Turvalaitetyö",
-    "Rikkoutunut",
     "Virheelliset sektorit"
    ],
    "vikatyyppisv": [
     "Förstörd/försvunnen",
-    "Underhåll",
-    "Söndrig",
     "Felaktiga sektorer"
    ],
    "vikatyyppien": [
     "Destroyed/Missing",
-    "Under maintenance",
-    "Damaged",
     "Sector light sector obscured"
    ],
    "kirjausaika": [
     "2026-12-03T14:13:34",
-    "2026-10-29T19:04:34",
-    "2026-09-18T17:01:03",
     "2024-07-22T10:41:11"
    ],
    "vaylaluokitus": [
     "matalavaylat"
    ],
    "irrotuspvm": [
-    "2026-12-03T21:08:32.647Z"
+    "2026-12-07T15:37:32.583Z"
    ]
   }
  },
@@ -4713,7 +4696,7 @@
     "Yara"
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:28:25Z"
+    "2026-12-07T06:59:52Z"
    ],
    "id": [
     147,
@@ -4891,10 +4874,8 @@
     "[4190: Kalvön-Stengrundskobb](vaylat:jnro=4190)"
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:27:08Z",
-    "2026-12-03T00:27:09Z",
-    "2026-12-03T00:27:10Z",
-    "2026-12-03T00:27:11Z"
+    "2026-12-07T06:56:44Z",
+    "2026-12-07T06:56:45Z"
    ]
   }
  },
@@ -5010,12 +4991,11 @@
     "4950"
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:28:26Z",
-    "2026-12-03T00:28:29Z",
-    "2026-12-03T00:28:27Z",
-    "2026-12-03T00:28:25Z",
-    "2026-12-03T00:28:28Z",
-    "2026-12-03T00:28:30Z"
+    "2026-12-07T06:59:54Z",
+    "2026-12-07T06:59:56Z",
+    "2026-12-07T06:59:53Z",
+    "2026-12-07T06:59:55Z",
+    "2026-12-07T06:59:57Z"
    ],
    "vaylan_nimi": [
     "[5135: Kalbådagrundin pohjoisenpuolen väylä](vaylat:jnro=5135)",
@@ -5255,12 +5235,12 @@
     "Väri: Valkoinen/sininen/valkoinen, Väritys: Vaakavyöt ylhäältä lukien, Muoto: Majakkatorni, Pintamateriaali: 5, Kummelin tunnus: , Korkeus (m): , Leveys (m): , Korkeus maasta (m): 21.6, Korkeus vedestä: 27.2"
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:11:07Z",
-    "2026-12-03T00:12:45Z",
-    "2026-12-03T00:12:52Z",
-    "2026-12-03T00:12:54Z",
-    "2026-12-03T00:13:52Z",
-    "2026-12-03T00:15:46Z"
+    "2026-12-07T06:42:44Z",
+    "2026-12-07T06:44:05Z",
+    "2026-12-07T06:44:11Z",
+    "2026-12-07T06:44:12Z",
+    "2026-12-07T06:44:59Z",
+    "2026-12-07T06:46:29Z"
    ],
    "vaylan_nimi": [
     "[2930: Gustaf Dalen-Kalkskär-väylä](vaylat:jnro=2930)\\n[3255: Utö-Naantali väylä](vaylat:jnro=3255)",
@@ -5440,10 +5420,8 @@
     "[4210: Skomakarskär-Granskär](vaylat:jnro=4210)"
    ],
    "irrotus_pvm": [
-    "2026-12-03T00:27:08Z",
-    "2026-12-03T00:27:09Z",
-    "2026-12-03T00:27:10Z",
-    "2026-12-03T00:27:11Z"
+    "2026-12-07T06:56:44Z",
+    "2026-12-07T06:56:45Z"
    ]
   }
  },
